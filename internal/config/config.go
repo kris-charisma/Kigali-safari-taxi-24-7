@@ -53,7 +53,7 @@ func Load() (Config, error) {
 	cfg := Config{
 		Environment:       env("APP_ENV", "development"),
 		Port:              env("PORT", "8080"),
-		SiteURL:           strings.TrimRight(env("SITE_URL", "http://localhost:8080"), "/"),
+		SiteURL:           strings.TrimRight(siteURL(), "/"),
 		TemplatesDir:      env("TEMPLATES_DIR", "templates"),
 		StaticDir:         env("STATIC_DIR", "static"),
 		BookingsFile:      env("BOOKINGS_FILE", "data/bookings.jsonl"),
@@ -128,6 +128,18 @@ func Load() (Config, error) {
 
 func (c Config) IsProduction() bool {
 	return c.Environment == "production"
+}
+
+// siteURL resolves the public origin. Render sets RENDER_EXTERNAL_URL
+// automatically, so a Render deployment works without setting SITE_URL.
+func siteURL() string {
+	if value := strings.TrimSpace(os.Getenv("SITE_URL")); value != "" {
+		return value
+	}
+	if value := strings.TrimSpace(os.Getenv("RENDER_EXTERNAL_URL")); value != "" {
+		return value
+	}
+	return "http://localhost:8080"
 }
 
 func env(key, fallback string) string {

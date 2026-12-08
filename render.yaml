@@ -1,0 +1,44 @@
+# Render Blueprint for Kigali Safari Taxi 24/7
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> select this repository.
+# Render reads this file, builds the Go binary and runs it behind HTTPS.
+#
+# SITE_URL is resolved automatically from RENDER_EXTERNAL_URL, which Render
+# injects at runtime. Set SITE_URL manually only for a custom domain.
+#
+# NOTE: On the free plan the filesystem is ephemeral, so
+# data/bookings.jsonl is reset on every deploy or restart. For a durable
+# booking inbox, upgrade to a paid instance type and uncomment the disk
+# section below (then set BOOKINGS_FILE=/var/data/bookings.jsonl).
+
+services:
+  - type: web
+    name: kigali-safari-taxi
+    runtime: go
+    plan: free
+    region: frankfurt
+    buildCommand: go build -trimpath -ldflags="-s -w" -o server ./cmd/server
+    startCommand: ./server
+    healthCheckPath: /healthz
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: CSRF_SECRET
+        generateValue: true
+      - key: BOOKINGS_FILE
+        value: data/bookings.jsonl
+      # Optional booking email notifications (Gmail app password works):
+      # - key: SMTP_HOST
+      #   value: smtp.gmail.com
+      # - key: SMTP_PORT
+      #   value: "587"
+      # - key: SMTP_USERNAME
+      #   sync: false
+      # - key: SMTP_PASSWORD
+      #   sync: false
+      # - key: SMTP_TO
+      #   sync: false
+    # disk:
+    #   name: bookings-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
