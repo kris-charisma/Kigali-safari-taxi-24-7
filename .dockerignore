@@ -1,0 +1,14 @@
+.git
+.github
+node_modules
+.screenshots
+data
+assets
+scripts
+src
+tests
+server.exe
+server.log
+*.md
+package.json
+package-lock.json

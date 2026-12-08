@@ -130,14 +130,24 @@ func (c Config) IsProduction() bool {
 	return c.Environment == "production"
 }
 
-// siteURL resolves the public origin. Render sets RENDER_EXTERNAL_URL
-// automatically, so a Render deployment works without setting SITE_URL.
+// siteURL resolves the public origin. Hosting platforms inject a public
+// hostname at runtime; use it so deploys work without setting SITE_URL.
 func siteURL() string {
 	if value := strings.TrimSpace(os.Getenv("SITE_URL")); value != "" {
 		return value
 	}
-	if value := strings.TrimSpace(os.Getenv("RENDER_EXTERNAL_URL")); value != "" {
-		return value
+	for _, key := range []string{"RENDER_EXTERNAL_URL", "RAILWAY_PUBLIC_DOMAIN", "KOYEB_PUBLIC_DOMAIN", "FLY_APP_NAME"} {
+		value := strings.TrimSpace(os.Getenv(key))
+		if value == "" {
+			continue
+		}
+		if strings.HasPrefix(value, "http://") || strings.HasPrefix(value, "https://") {
+			return value
+		}
+		if key == "FLY_APP_NAME" {
+			return "https://" + value + ".fly.dev"
+		}
+		return "https://" + value
 	}
 	return "http://localhost:8080"
 }
