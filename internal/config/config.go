@@ -33,6 +33,10 @@ type Config struct {
 	Email            string
 	GoogleReviewsURL string
 
+	BusinessLatitude  float64
+	BusinessLongitude float64
+	SocialProfiles    []string
+
 	SMTPHost     string
 	SMTPPort     string
 	SMTPUsername string
@@ -62,6 +66,10 @@ func Load() (Config, error) {
 		WhatsAppNumber:    env("WHATSAPP_NUMBER", "250788474424"),
 		Email:             env("CONTACT_EMAIL", "kigalisafari.taxi@gmail.com"),
 		GoogleReviewsURL:  env("GOOGLE_REVIEWS_URL", ""),
+
+		BusinessLatitude:  envFloat("BUSINESS_LATITUDE", -1.9441),
+		BusinessLongitude: envFloat("BUSINESS_LONGITUDE", 30.0619),
+		SocialProfiles:    envList("SOCIAL_PROFILES"),
 
 		SMTPHost:     env("SMTP_HOST", ""),
 		SMTPPort:     env("SMTP_PORT", "587"),
@@ -163,4 +171,35 @@ func envDuration(key string, fallback time.Duration) time.Duration {
 		return fallback
 	}
 	return parsed
+}
+
+func envFloat(key string, fallback float64) float64 {
+	value, ok := os.LookupEnv(key)
+	if !ok || strings.TrimSpace(value) == "" {
+		return fallback
+	}
+	parsed, err := strconv.ParseFloat(strings.TrimSpace(value), 64)
+	if err != nil {
+		return fallback
+	}
+	return parsed
+}
+
+// envList reads a comma-separated value into a trimmed, non-empty slice.
+func envList(key string) []string {
+	raw := strings.TrimSpace(os.Getenv(key))
+	if raw == "" {
+		return nil
+	}
+	parts := strings.Split(raw, ",")
+	items := make([]string, 0, len(parts))
+	for _, part := range parts {
+		if trimmed := strings.TrimSpace(part); trimmed != "" {
+			items = append(items, trimmed)
+		}
+	}
+	if len(items) == 0 {
+		return nil
+	}
+	return items
 }

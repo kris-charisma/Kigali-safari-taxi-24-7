@@ -553,41 +553,53 @@ func (h *Handlers) homeSchema() (template.HTML, error) {
 		})
 	}
 
-	graph := []any{
-		map[string]any{
-			"@type":          "LocalBusiness",
-			"@id":            site + "/#business",
-			"name":           "Kigali Safari Taxi 24/7",
-			"additionalType": "https://schema.org/TaxiService",
-			"url":            site + "/",
-			"image":          site + "/static/img/og-cover.jpg",
-			"logo":           site + "/static/img/favicon-512.png",
-			"description":    "Private airport transfers, taxi services and safari transportation in Kigali and across Rwanda. Available 24 hours a day, 7 days a week.",
-			"telephone":      h.cfg.PhoneE164,
-			"email":          h.cfg.Email,
-			"areaServed": []any{
-				map[string]any{"@type": "City", "name": "Kigali"},
-				map[string]any{"@type": "Country", "name": "Rwanda"},
-			},
-			"address": map[string]any{
-				"@type":           "PostalAddress",
-				"addressLocality": "Kigali",
-				"addressCountry":  "RW",
-			},
-			"openingHoursSpecification": []any{
-				map[string]any{
-					"@type":     "OpeningHoursSpecification",
-					"dayOfWeek": []string{"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"},
-					"opens":     "00:00",
-					"closes":    "23:59",
-				},
-			},
-			"hasOfferCatalog": map[string]any{
-				"@type":           "OfferCatalog",
-				"name":            "Private transportation services",
-				"itemListElement": serviceList,
+	business := map[string]any{
+		"@type":          "LocalBusiness",
+		"@id":            site + "/#business",
+		"name":           "Kigali Safari Taxi 24/7",
+		"additionalType": "https://schema.org/TaxiService",
+		"url":            site + "/",
+		"image":          site + "/static/img/og-cover.jpg",
+		"logo":           site + "/static/img/favicon-512.png",
+		"description":    "Private airport transfers, taxi services and safari transportation in Kigali and across Rwanda. Available 24 hours a day, 7 days a week.",
+		"telephone":      h.cfg.PhoneE164,
+		"email":          h.cfg.Email,
+		"areaServed": []any{
+			map[string]any{"@type": "City", "name": "Kigali"},
+			map[string]any{"@type": "Country", "name": "Rwanda"},
+		},
+		"address": map[string]any{
+			"@type":           "PostalAddress",
+			"addressLocality": "Kigali",
+			"addressCountry":  "RW",
+		},
+		"geo": map[string]any{
+			"@type":     "GeoCoordinates",
+			"latitude":  h.cfg.BusinessLatitude,
+			"longitude": h.cfg.BusinessLongitude,
+		},
+		"openingHoursSpecification": []any{
+			map[string]any{
+				"@type":     "OpeningHoursSpecification",
+				"dayOfWeek": []string{"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"},
+				"opens":     "00:00",
+				"closes":    "23:59",
 			},
 		},
+		"hasOfferCatalog": map[string]any{
+			"@type":           "OfferCatalog",
+			"name":            "Private transportation services",
+			"itemListElement": serviceList,
+		},
+	}
+	// sameAs is emitted only when genuine, verifiable profile URLs are
+	// configured; we never publish unverified entity links.
+	if len(h.cfg.SocialProfiles) > 0 {
+		business["sameAs"] = h.cfg.SocialProfiles
+	}
+
+	graph := []any{
+		business,
 		map[string]any{
 			"@type":      "WebSite",
 			"@id":        site + "/#website",
