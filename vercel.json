@@ -1,12 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "echo \"Static assets are committed; no frontend build needed.\"",
-  "functions": {
-    "api/index.go": {
-      "includeFiles": "{templates,static}/**"
-    }
-  },
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/api/index" }
-  ]
+  "framework": "go",
+  "buildCommand": "go build -trimpath -ldflags=\"-s -w\" -o server ./cmd/server"
 }
