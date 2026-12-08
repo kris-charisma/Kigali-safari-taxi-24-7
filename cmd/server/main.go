@@ -34,7 +34,9 @@ func run(logger *slog.Logger) error {
 	}
 
 	logger = logger.With("service", "kigali-safari-taxi", "env", cfg.Environment)
-	if cfg.GeneratedCSRFSecret {
+	if cfg.CSRFSecretSource == "platform" {
+		logger.Warn("CSRF_SECRET is not set; using a key derived from the hosting project ID. Set CSRF_SECRET to control it explicitly.")
+	} else if cfg.GeneratedCSRFSecret {
 		logger.Warn("CSRF_SECRET was not set; using an ephemeral development key. Sessions will reset on restart.")
 	}
 

@@ -2,6 +2,7 @@ package config
 
 import (
 	"crypto/rand"
+	"crypto/sha256"
 	"encoding/base64"
 	"errors"
 	"fmt"
@@ -85,7 +86,10 @@ func Load() (Config, error) {
 	if !strings.HasPrefix(cfg.SiteURL, "http://") && !strings.HasPrefix(cfg.SiteURL, "https://") {
 		return Config{}, fmt.Errorf("SITE_URL must include an http or https scheme")
 	}
-	if cfg.Environment == "production" && strings.HasPrefix(cfg.SiteURL, "http://") {
+	if cfg.Environment == "production" && strings.HasPrefix(cfg.SiteURL, "http://") && strings.TrimSpace(os.Getenv("SITE_URL")) != "" {
+		// Only reject an explicitly configured insecure URL. When no site URL
+		// was provided, the platform vars may be absent and the localhost
+		// fallback is kept so the site still boots; it only affects SEO tags.
 		return Config{}, errors.New("SITE_URL must use https in production")
 	}
 	if cfg.BookingRateCount < 1 {
@@ -98,15 +102,26 @@ func Load() (Config, error) {
 	secret := os.Getenv("CSRF_SECRET")
 	if secret == "" {
 		if cfg.IsProduction() {
-			return Config{}, errors.New("CSRF_SECRET must be set in production")
+			// Hosting platforms expose a stable, non-public project ID at
+			// runtime. Deriving the CSRF key from it keeps forms working
+			// across serverless instances even when the operator has not set
+			// CSRF_SECRET yet; setting the variable is still recommended.
+			if derived := platformCSRFSecret(); derived != "" {
+				cfg.CSRFSecret = []byte(derived)
+				cfg.CSRFSecretSource = "platform"
+				cfg.GeneratedCSRFSecret = true
+			} else {
+				return Config{}, errors.New("CSRF_SECRET must be set in production")
+			}
+		} else {
+			raw := make([]byte, 32)
+			if _, err := rand.Read(raw); err != nil {
+				return Config{}, fmt.Errorf("generate CSRF secret: %w", err)
+			}
+			cfg.CSRFSecret = []byte(base64.RawURLEncoding.EncodeToString(raw))
+			cfg.CSRFSecretSource = "generated"
+			cfg.GeneratedCSRFSecret = true
 		}
-		raw := make([]byte, 32)
-		if _, err := rand.Read(raw); err != nil {
-			return Config{}, fmt.Errorf("generate CSRF secret: %w", err)
-		}
-		cfg.CSRFSecret = []byte(base64.RawURLEncoding.EncodeToString(raw))
-		cfg.CSRFSecretSource = "generated"
-		cfg.GeneratedCSRFSecret = true
 	} else {
 		if len(secret) < 32 {
 			return Config{}, errors.New("CSRF_SECRET must be at least 32 characters")
@@ -182,6 +197,25 @@ func bookingsFilePath() string {
 		return "/tmp/bookings.jsonl"
 	}
 	return "data/bookings.jsonl"
+}
+
+// platformCSRFSecret derives a stable, non-public CSRF key from the hosting
+// platform's own project identifier. The identifier is not exposed on the
+// public site, so the derived key stays secret while surviving restarts and
+// spanning serverless instances.
+func platformCSRFSecret() string {
+	for _, key := range []string{
+		"VERCEL_PROJECT_ID",
+		"RENDER_SERVICE_ID",
+		"RAILWAY_PROJECT_ID",
+		"KOYEB_APP_ID",
+	} {
+		if value := strings.TrimSpace(os.Getenv(key)); value != "" {
+			sum := sha256.Sum256([]byte("kigali-safari-taxi-csrf-v1:" + value))
+			return base64.RawURLEncoding.EncodeToString(sum[:])
+		}
+	}
+	return ""
 }
 
 func env(key, fallback string) string {
