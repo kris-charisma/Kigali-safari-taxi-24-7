@@ -6,9 +6,10 @@ import (
 	"fmt"
 	"html/template"
 	"io"
+	"io/fs"
 	"net/http"
 	"os"
-	"path/filepath"
+	"path"
 	"strings"
 	"sync"
 
@@ -65,20 +66,28 @@ type PageData struct {
 // Renderer owns the parsed template sets. Each page is parsed with the shared
 // layout and partials so distinct pages can keep their own "content" block.
 type Renderer struct {
-	templatesDir string
-	dev          bool
-	mu           sync.RWMutex
-	loadMu       sync.Mutex
-	pages        map[string]*template.Template
-	partials     *template.Template
-	funcs        template.FuncMap
+	source   fs.FS
+	dev      bool
+	mu       sync.RWMutex
+	loadMu   sync.Mutex
+	pages    map[string]*template.Template
+	partials *template.Template
+	funcs    template.FuncMap
 }
 
+// NewRenderer loads templates from a directory on disk. Development mode
+// re-parses templates on every request so edits are picked up live.
 func NewRenderer(templatesDir string, dev bool) (*Renderer, error) {
+	return NewRendererFS(os.DirFS(templatesDir), dev)
+}
+
+// NewRendererFS loads templates from any fs.FS implementation, such as an
+// embedded filesystem shipped inside the binary.
+func NewRendererFS(source fs.FS, dev bool) (*Renderer, error) {
 	r := &Renderer{
-		templatesDir: templatesDir,
-		dev:          dev,
-		pages:        make(map[string]*template.Template),
+		source: source,
+		dev:    dev,
+		pages:  make(map[string]*template.Template),
 		funcs: template.FuncMap{
 			"hasError": func(errs validation.Errors, field string) bool {
 				_, ok := errs[field]
@@ -102,38 +111,40 @@ func NewRenderer(templatesDir string, dev bool) (*Renderer, error) {
 }
 
 func (r *Renderer) load() error {
-	basePath, err := findTemplate(r.templatesDir, "layouts", "base.html")
+	basePaths, err := fs.Glob(r.source, "layouts/*.html")
 	if err != nil {
-		return err
+		return fmt.Errorf("list layouts: %w", err)
 	}
-	if _, err := template.New("base").Funcs(r.funcs).ParseFiles(basePath); err != nil {
-		return fmt.Errorf("parse base template: %w", err)
+	if len(basePaths) == 0 {
+		return fmt.Errorf("no layout templates found in layouts/")
 	}
 
-	partialPaths, err := filepath.Glob(filepath.Join(r.templatesDir, "partials", "*.html"))
+	partialPaths, err := fs.Glob(r.source, "partials/*.html")
 	if err != nil {
 		return fmt.Errorf("list partials: %w", err)
 	}
 	if len(partialPaths) == 0 {
-		return fmt.Errorf("no partial templates found in %s", filepath.Join(r.templatesDir, "partials"))
+		return fmt.Errorf("no partial templates found in partials/")
 	}
 
-	partials := template.New("partials").Funcs(r.funcs)
-	if _, err := partials.ParseFiles(partialPaths...); err != nil {
+	partials, err := template.New("partials").Funcs(r.funcs).ParseFS(r.source, partialPaths...)
+	if err != nil {
 		return fmt.Errorf("parse partials: %w", err)
 	}
 
-	pagePaths, err := filepath.Glob(filepath.Join(r.templatesDir, "pages", "*.html"))
+	pagePaths, err := fs.Glob(r.source, "pages/*.html")
 	if err != nil {
 		return fmt.Errorf("list pages: %w", err)
 	}
 	pages := make(map[string]*template.Template, len(pagePaths))
 	for _, pagePath := range pagePaths {
-		name := strings.TrimSuffix(filepath.Base(pagePath), filepath.Ext(pagePath))
+		name := strings.TrimSuffix(path.Base(pagePath), path.Ext(pagePath))
 
-		files := append([]string{basePath}, partialPaths...)
-		files = append(files, pagePath)
-		parsed, err := template.New("base").Funcs(r.funcs).ParseFiles(files...)
+		patterns := make([]string, 0, len(basePaths)+len(partialPaths)+1)
+		patterns = append(patterns, basePaths...)
+		patterns = append(patterns, partialPaths...)
+		patterns = append(patterns, pagePath)
+		parsed, err := template.New("base").Funcs(r.funcs).ParseFS(r.source, patterns...)
 		if err != nil {
 			return fmt.Errorf("parse page %s: %w", name, err)
 		}
@@ -228,12 +239,4 @@ func JSONLD(values any) (template.HTML, error) {
 	encoded = bytes.ReplaceAll(encoded, []byte(">"), []byte("\\u003e"))
 	encoded = bytes.ReplaceAll(encoded, []byte("&"), []byte("\\u0026"))
 	return template.HTML(encoded), nil
-}
-
-func findTemplate(root string, parts ...string) (string, error) {
-	path := filepath.Join(append([]string{root}, parts...)...)
-	if _, err := os.Stat(path); err != nil {
-		return "", fmt.Errorf("required template %s: %w", path, err)
-	}
-	return path, nil
 }

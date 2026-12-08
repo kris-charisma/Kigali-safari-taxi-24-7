@@ -6,10 +6,12 @@ import (
 	"errors"
 	"fmt"
 	"html/template"
+	"io/fs"
 	"log/slog"
 	"net/http"
 	"net/url"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"strconv"
@@ -48,6 +50,7 @@ type Handlers struct {
 	logger   *slog.Logger
 	kigali   *time.Location
 	now      func() time.Time
+	staticFS fs.FS
 }
 
 func New(
@@ -354,33 +357,21 @@ func (h *Handlers) AppleIcon(w http.ResponseWriter, r *http.Request) {
 	h.serveSpecificFile(w, r, "apple-touch-icon.png", "image/png")
 }
 
+// UseStaticFS switches /static/* and the favicon handlers to an embedded
+// filesystem, used when the binary ships without the repository checkout.
+func (h *Handlers) UseStaticFS(fsys fs.FS) {
+	h.staticFS = fsys
+}
+
 func (h *Handlers) Static(w http.ResponseWriter, r *http.Request) {
 	relative := strings.TrimPrefix(r.URL.Path, "/static/")
-	cleaned := filepath.Clean(filepath.FromSlash(relative))
-	if cleaned == "." || cleaned == "" || filepath.IsAbs(cleaned) || strings.HasPrefix(cleaned, "..") {
+	cleaned := strings.TrimPrefix(path.Clean("/"+relative), "/")
+	if cleaned == "" || cleaned == "." || strings.HasPrefix(cleaned, "..") {
 		h.NotFound(w, r)
 		return
 	}
 
-	root, err := filepath.Abs(h.cfg.StaticDir)
-	if err != nil {
-		h.serverError(w, r, "Could not read static directory", err)
-		return
-	}
-	path := filepath.Join(root, cleaned)
-	inside, err := filepath.Rel(root, path)
-	if err != nil || strings.HasPrefix(inside, "..") {
-		h.NotFound(w, r)
-		return
-	}
-
-	info, err := os.Stat(path)
-	if err != nil || info.IsDir() {
-		h.NotFound(w, r)
-		return
-	}
-
-	ext := strings.ToLower(filepath.Ext(path))
+	ext := strings.ToLower(path.Ext(cleaned))
 	switch ext {
 	case ".avif", ".webp", ".jpg", ".jpeg", ".png", ".svg", ".woff2", ".ico":
 		w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
@@ -390,19 +381,59 @@ func (h *Handlers) Static(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "public, max-age=86400")
 	}
 	w.Header().Set("X-Content-Type-Options", "nosniff")
-	http.ServeFile(w, r, path)
-}
 
-func (h *Handlers) serveSpecificFile(w http.ResponseWriter, r *http.Request, name, contentType string) {
-	path := filepath.Join(h.cfg.StaticDir, name)
-	info, err := os.Stat(path)
+	if h.staticFS != nil {
+		info, err := fs.Stat(h.staticFS, cleaned)
+		if err != nil || info.IsDir() {
+			h.NotFound(w, r)
+			return
+		}
+		http.ServeFileFS(w, r, h.staticFS, cleaned)
+		return
+	}
+
+	root, err := filepath.Abs(h.cfg.StaticDir)
+	if err != nil {
+		h.serverError(w, r, "Could not read static directory", err)
+		return
+	}
+	fullPath := filepath.Join(root, filepath.FromSlash(cleaned))
+	inside, err := filepath.Rel(root, fullPath)
+	if err != nil || strings.HasPrefix(inside, "..") {
+		h.NotFound(w, r)
+		return
+	}
+
+	info, err := os.Stat(fullPath)
 	if err != nil || info.IsDir() {
 		h.NotFound(w, r)
 		return
 	}
+
+	http.ServeFile(w, r, fullPath)
+}
+
+func (h *Handlers) serveSpecificFile(w http.ResponseWriter, r *http.Request, name, contentType string) {
 	w.Header().Set("Content-Type", contentType)
 	w.Header().Set("Cache-Control", "public, max-age=604800")
-	http.ServeFile(w, r, path)
+
+	if h.staticFS != nil {
+		info, err := fs.Stat(h.staticFS, name)
+		if err != nil || info.IsDir() {
+			h.NotFound(w, r)
+			return
+		}
+		http.ServeFileFS(w, r, h.staticFS, name)
+		return
+	}
+
+	filePath := filepath.Join(h.cfg.StaticDir, name)
+	info, err := os.Stat(filePath)
+	if err != nil || info.IsDir() {
+		h.NotFound(w, r)
+		return
+	}
+	http.ServeFile(w, r, filePath)
 }
 
 func (h *Handlers) pageData(r *http.Request, currentPage, title, description string) web.PageData {

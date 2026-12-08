@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"io/fs"
 	"log/slog"
 	"net/http"
 	"os"
@@ -11,6 +12,7 @@ import (
 	"syscall"
 	"time"
 
+	siteassets "kigalisafaritaxi"
 	"kigalisafaritaxi/internal/config"
 	"kigalisafaritaxi/internal/handlers"
 	"kigalisafaritaxi/internal/services"
@@ -36,7 +38,7 @@ func run(logger *slog.Logger) error {
 		logger.Warn("CSRF_SECRET was not set; using an ephemeral development key. Sessions will reset on restart.")
 	}
 
-	renderer, err := web.NewRenderer(cfg.TemplatesDir, !cfg.IsProduction())
+	renderer, staticFS, err := newAssetLoader(cfg)
 	if err != nil {
 		return err
 	}
@@ -62,6 +64,9 @@ func run(logger *slog.Logger) error {
 	app, err := handlers.New(cfg, renderer, bookings, csrf, limiter, mailer, logger)
 	if err != nil {
 		return err
+	}
+	if staticFS != nil {
+		app.UseStaticFS(staticFS)
 	}
 
 	server := &http.Server{
@@ -106,6 +111,25 @@ func run(logger *slog.Logger) error {
 
 	logger.Info("server stopped cleanly")
 	return nil
+}
+
+// newAssetLoader picks where templates and static files come from. On Vercel
+// only the compiled binary is guaranteed to ship, so the embedded copies are
+// used there; everywhere else the repository checkout is read from disk, which
+// keeps live template and CSS reloading in development.
+func newAssetLoader(cfg config.Config) (*web.Renderer, fs.FS, error) {
+	if os.Getenv("VERCEL") != "" {
+		renderer, err := web.NewRendererFS(siteassets.TemplatesFS(), false)
+		if err != nil {
+			return nil, nil, err
+		}
+		return renderer, siteassets.StaticFS(), nil
+	}
+	renderer, err := web.NewRenderer(cfg.TemplatesDir, !cfg.IsProduction())
+	if err != nil {
+		return nil, nil, err
+	}
+	return renderer, nil, nil
 }
 
 func newLogger() *slog.Logger {
