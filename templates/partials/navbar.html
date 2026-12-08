@@ -1,0 +1,68 @@
+{{define "navbar"}}
+<header class="site-header sticky top-0 z-50 bg-navy/95 text-white backdrop-blur-md" data-site-header>
+  <div class="container-shell flex h-[76px] items-center justify-between gap-4 lg:h-[84px] lg:gap-6">
+    <a href="/" class="group flex min-w-0 items-center gap-3" aria-label="Kigali Safari Taxi 24/7 — home">
+      <img src="/static/img/logo.png" alt="Kigali Safari Taxi 24/7" class="h-12 w-auto sm:h-14 lg:h-16" width="1254" height="1254" loading="eager" decoding="async" fetchpriority="high">
+      <span class="min-w-0 leading-none">
+        <span class="block truncate font-display text-[19px] leading-none tracking-[-0.01em] text-white sm:text-[21px]">Kigali Safari</span>
+        <span class="mt-1.5 whitespace-nowrap text-[8px] font-bold uppercase tracking-[0.2em] text-gold sm:text-[9px]">Taxi 24/7</span>
+      </span>
+    </a>
+
+    <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
+      <a href="/" {{if eq .CurrentPage "home"}}aria-current="page"{{end}} class="nav-link {{if eq .CurrentPage "home"}}nav-link--active{{end}}">Home</a>
+      <a href="/#services" class="nav-link">Our Services</a>
+      <a href="/#destinations" class="nav-link">Destinations</a>
+      <a href="/#about" class="nav-link">About Us</a>
+      <a href="/#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="flex shrink-0 items-center gap-2.5 sm:gap-3">
+      <a href="tel:{{.Business.PhoneHref}}" class="hidden h-10 w-10 items-center justify-center border border-white/15 text-white/80 transition hover:border-gold/60 hover:text-gold xl:inline-flex" aria-label="Call Kigali Safari Taxi 24/7">
+        <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-phone"}}</span>
+      </a>
+      <span class="hidden sm:block">
+        <a href="/#booking" class="btn-primary !px-5 !py-3 text-[11px] uppercase tracking-[0.14em]">
+          Book Your Ride
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+        </a>
+      </span>
+      <button type="button" class="inline-flex h-11 w-11 items-center justify-center border border-white/20 text-white transition hover:border-gold hover:text-gold lg:hidden"
+              aria-expanded="false" aria-controls="mobile-menu" aria-label="Open navigation menu"
+              data-menu-toggle>
+        <span class="inline-flex h-5 w-5 [&>svg]:h-full [&>svg]:w-full" data-menu-open-icon>{{template "icon-menu"}}</span>
+        <span class="hidden h-5 w-5 [&>svg]:h-full [&>svg]:w-full" data-menu-close-icon>{{template "icon-close"}}</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-navy lg:hidden" data-mobile-menu>
+    <div class="container-shell max-h-[calc(100svh-4.75rem)] overflow-y-auto py-6">
+      <nav class="flex flex-col" aria-label="Mobile navigation">
+        <a href="/" class="mobile-nav-link"><span>01</span> Home</a>
+        <a href="/#services" class="mobile-nav-link"><span>02</span> Our Services</a>
+        <a href="/#destinations" class="mobile-nav-link"><span>03</span> Destinations</a>
+        <a href="/#about" class="mobile-nav-link"><span>04</span> About Us</a>
+        <a href="/#contact" class="mobile-nav-link"><span>05</span> Contact</a>
+      </nav>
+      <div class="mt-6 grid gap-3 sm:grid-cols-2">
+        <a href="/#booking" class="btn-primary w-full">
+          Book Your Ride
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+        </a>
+        <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline-light w-full">
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="mt-6 flex flex-col gap-2 border-t border-white/10 pt-5 text-sm text-white/60 sm:flex-row sm:items-center sm:justify-between">
+        <a href="tel:{{.Business.PhoneHref}}" class="inline-flex items-center gap-2 transition hover:text-white">
+          <span class="inline-flex h-4 w-4 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-phone"}}</span>
+          {{.Business.PhoneDisplay}}
+        </a>
+        <p class="text-[10px] uppercase tracking-[0.18em]">Available 24 hours · 7 days</p>
+      </div>
+    </div>
+  </div>
+</header>
+{{end}}

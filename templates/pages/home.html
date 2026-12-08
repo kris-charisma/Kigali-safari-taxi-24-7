@@ -1,0 +1,680 @@
+{{define "content"}}
+<!-- Hero -->
+<section class="hero relative isolate overflow-hidden bg-navy text-white" aria-labelledby="hero-title">
+  <picture class="absolute inset-0 -z-20">
+    <img src="/static/img/hero.webp" alt="Panoramic view of Kigali city, Rwanda, with green hills and urban skyline" width="1920" height="1280" class="h-full w-full object-contain object-center" fetchpriority="high">
+  </picture>
+  <div class="hero-overlay absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="hero-grain absolute inset-0 -z-10 opacity-[0.04]" aria-hidden="true"></div>
+
+  <div class="container-shell relative flex min-h-[700px] flex-col justify-center pb-40 pt-16 sm:pt-20 lg:min-h-[820px] lg:pb-48 lg:pt-24">
+    <div class="max-w-[900px]">
+      <p class="hero-kicker flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light sm:text-[11px]">
+        <span class="inline-block h-px w-9 bg-gold" aria-hidden="true"></span>
+        Kigali · Rwanda
+      </p>
+      <h1 id="hero-title" class="mt-7 font-display text-[clamp(3.35rem,7.4vw,6.7rem)] leading-[0.94] tracking-[-0.025em] text-white">
+        Discover Rwanda.
+        <span class="mt-1 block italic text-gold">Travel with Confidence.</span>
+      </h1>
+      <p class="mt-7 max-w-[620px] text-[15px] leading-7 text-white/75 sm:text-[17px] sm:leading-8">
+        Reliable private transfers, airport pickups and unforgettable safari journeys. Experience Rwanda comfortably with a professional local driver, available 24/7.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="#booking" class="btn-primary">
+          Book Your Ride
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+        </a>
+        <a href="#services" class="btn-outline-light">
+          Explore Our Services
+        </a>
+      </div>
+
+      <ul class="mt-10 grid max-w-[610px] grid-cols-1 gap-x-8 gap-y-3 text-[12px] text-white/80 min-[520px]:grid-cols-2 sm:text-[13px]">
+        <li class="flex items-center gap-2.5">
+          <span class="hero-check">{{template "icon-check"}}</span>
+          Available 24/7
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="hero-check">{{template "icon-check"}}</span>
+          Professional local drivers
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="hero-check">{{template "icon-check"}}</span>
+          Kigali &amp; nationwide coverage
+        </li>
+        <li class="flex items-center gap-2.5">
+          <span class="hero-check">{{template "icon-check"}}</span>
+          Private &amp; comfortable journeys
+        </li>
+      </ul>
+
+      <div class="mt-10 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-white/15 pt-5 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/55">
+        <span class="inline-flex items-center gap-2 text-white/80">
+          <span class="live-dot live-dot--small" aria-hidden="true"></span>
+          Booking desk open now
+        </span>
+        <span class="hidden h-3 w-px bg-white/20 sm:block" aria-hidden="true"></span>
+        <span>Kigali time <time data-kigali-time>24/7</time> CAT</span>
+        <span class="hidden h-3 w-px bg-white/20 sm:block" aria-hidden="true"></span>
+        <span>Your journey, our priority</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-36 right-10 hidden max-w-[245px] border-l border-gold/50 pl-6 xl:block" aria-hidden="true">
+    <p class="text-[9px] font-semibold uppercase tracking-[0.25em] text-white/45">At your service</p>
+    <p class="mt-3 font-display text-[27px] leading-[1.18] text-white/90">From the airport<br><span class="italic text-gold">to the wild.</span></p>
+    <div class="mt-5 flex items-center gap-2">
+      <span class="h-px w-8 bg-gold/50"></span>
+      <span class="text-[9px] uppercase tracking-[0.18em] text-white/40">Rwanda, door to door</span>
+    </div>
+  </div>
+</section>
+
+<!-- Booking -->
+<section id="booking" class="relative z-20 bg-ivory" aria-labelledby="booking-title">
+  <div class="container-shell -mt-24 lg:-mt-32">
+    <div class="booking-shell">
+      <aside class="booking-aside">
+        <div class="relative z-10 flex h-full flex-col justify-between p-7 sm:p-9 lg:p-10">
+          <div>
+            <p class="eyebrow text-gold-light">The journey desk</p>
+            <h2 id="booking-title" class="mt-4 font-display text-[clamp(2rem,3.2vw,3rem)] leading-[1.05] text-white">
+              Where would you<br><span class="italic text-gold">like to go?</span>
+            </h2>
+            <p class="mt-5 max-w-sm text-sm leading-7 text-white/60">
+              Tell us the essentials. We’ll confirm the route, availability and a clear price with you directly.
+            </p>
+          </div>
+
+          <div class="mt-10">
+            <div class="route-sketch" aria-hidden="true">
+              <span class="route-stop"><span></span>Kigali</span>
+              <span class="route-line"></span>
+              <span class="route-stop"><span></span>Anywhere in Rwanda</span>
+            </div>
+            <div class="mt-8 space-y-3 border-t border-white/10 pt-6">
+              <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 text-sm text-white/75 transition hover:text-gold-light">
+                <span class="inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+                WhatsApp our team
+              </a>
+              <a href="tel:{{.Business.PhoneHref}}" class="flex items-center gap-3 text-sm text-white/75 transition hover:text-gold-light">
+                <span class="inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-phone"}}</span>
+                {{.Business.PhoneDisplay}}
+              </a>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div id="booking-form-shell" class="booking-frame" aria-live="polite">
+        {{if .BookingReceived}}
+          {{template "booking-success" .}}
+        {{else}}
+          {{template "booking-form" .}}
+        {{end}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<section class="border-b border-line bg-white" aria-label="Why travellers choose Kigali Safari Taxi">
+  <div class="container-shell">
+    <div class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-clock"}}</span>
+        <div>
+          <h2 class="trust-title">24/7 Availability</h2>
+          <p class="trust-copy">Ready for early flights and late arrivals.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-map"}}</span>
+        <div>
+          <h2 class="trust-title">Local Drivers</h2>
+          <p class="trust-copy">Rwanda’s roads, known by heart.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-car"}}</span>
+        <div>
+          <h2 class="trust-title">Comfort First</h2>
+          <p class="trust-copy">Private, relaxed and unhurried.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-road"}}</span>
+        <div>
+          <h2 class="trust-title">Nationwide</h2>
+          <p class="trust-copy">Kigali and beyond, door to door.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services" class="topography-bg relative overflow-hidden bg-ivory section-pad">
+  <div class="container-shell relative">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow text-gold-dark">01 — Our services</p>
+        <h2 class="section-title mt-4">Your journey,<br><span class="italic text-navy/60">your way.</span></h2>
+      </div>
+      <div class="lg:col-span-5 lg:pb-2" data-reveal>
+        <p class="max-w-md text-[15px] leading-7 text-ink/70">From airport pickups to scenic adventures, we make getting around Rwanda simple, comfortable and dependable.</p>
+        <a href="#booking" class="link-arrow mt-5">Tell us where you need to go <span>{{template "icon-arrow-right"}}</span></a>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
+      <article class="service-card group" data-reveal>
+        <a href="#booking" class="block overflow-hidden bg-navy" data-service-preselect="Airport Transfer" aria-label="Request an airport transfer">
+          <picture>
+            <source type="image/avif" srcset="/static/img/service-airport.avif">
+            <source type="image/webp" srcset="/static/img/service-airport.webp">
+            <img src="/static/img/service-airport.webp" alt="Kigali International Airport terminal entrance" width="1200" height="900" loading="lazy" decoding="async" class="service-image">
+          </picture>
+        </a>
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Airport Transfers</h3>
+            <span class="service-number">01</span>
+          </div>
+          <p>Enjoy a smooth arrival and departure with dependable airport pickup and drop-off services at Kigali International Airport.</p>
+          <a href="#booking" class="service-link" data-service-preselect="Airport Transfer">Book a transfer <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card group" data-reveal>
+        <a href="#booking" class="block overflow-hidden bg-navy" data-service-preselect="Private Taxi" aria-label="Request a private taxi">
+          <picture>
+            <source type="image/avif" srcset="/static/img/service-private-taxi.avif">
+            <source type="image/webp" srcset="/static/img/service-private-taxi.webp">
+            <img src="/static/img/service-private-taxi.webp" alt="A wide view of a modern Kigali avenue with traffic" width="1200" height="900" loading="lazy" decoding="async" class="service-image">
+          </picture>
+        </a>
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Private Taxi Services</h3>
+            <span class="service-number">02</span>
+          </div>
+          <p>Travel around Kigali and beyond with convenient private transportation tailored to your schedule.</p>
+          <a href="#booking" class="service-link" data-service-preselect="Private Taxi">Arrange a private taxi <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card group" data-reveal>
+        <a href="#booking" class="block overflow-hidden bg-navy" data-service-preselect="City Tour" aria-label="Plan a Kigali city journey">
+          <picture>
+            <source type="image/avif" srcset="/static/img/service-city-tour.avif">
+            <source type="image/webp" srcset="/static/img/service-city-tour.webp">
+            <img src="/static/img/service-city-tour.webp" alt="Kigali skyline glowing at sunset" width="1200" height="900" loading="lazy" decoding="async" class="service-image">
+          </picture>
+        </a>
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Kigali City Tours</h3>
+            <span class="service-number">03</span>
+          </div>
+          <p>Discover Kigali’s culture, landmarks, food and hidden gems with a knowledgeable local driver.</p>
+          <a href="#booking" class="service-link" data-service-preselect="City Tour">Plan a city journey <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card group" data-reveal>
+        <a href="#booking" class="block overflow-hidden bg-navy" data-service-preselect="Safari Transfer" aria-label="Request a safari transfer">
+          <picture>
+            <source type="image/avif" srcset="/static/img/service-safari.avif">
+            <source type="image/webp" srcset="/static/img/service-safari.webp">
+            <img src="/static/img/service-safari.webp" alt="A giraffe standing in the savannah of Akagera National Park" width="1200" height="900" loading="lazy" decoding="async" class="service-image">
+          </picture>
+        </a>
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Safari Transportation</h3>
+            <span class="service-number">04</span>
+          </div>
+          <p>Experience Rwanda’s extraordinary landscapes and wildlife with comfortable transportation to your safari destination.</p>
+          <a href="#booking" class="service-link" data-service-preselect="Safari Transfer">Plan a safari transfer <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card group" data-reveal>
+        <a href="#booking" class="block overflow-hidden bg-navy" data-service-preselect="Hotel Transfer" aria-label="Request a hotel transfer">
+          <picture>
+            <source type="image/avif" srcset="/static/img/service-hotel.avif">
+            <source type="image/webp" srcset="/static/img/service-hotel.webp">
+            <img src="/static/img/service-hotel.webp" alt="Lakeside gardens at a Rwandan hotel" width="1200" height="900" loading="lazy" decoding="async" class="service-image">
+          </picture>
+        </a>
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Hotel Transfers</h3>
+            <span class="service-number">05</span>
+          </div>
+          <p>Enjoy convenient transfers between the airport, hotels, accommodations and travel destinations.</p>
+          <a href="#booking" class="service-link" data-service-preselect="Hotel Transfer">Arrange a transfer <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card group" data-reveal>
+        <a href="#booking" class="block overflow-hidden bg-navy" data-service-preselect="Custom Journey" aria-label="Request a custom journey">
+          <picture>
+            <source type="image/avif" srcset="/static/img/service-custom.avif">
+            <source type="image/webp" srcset="/static/img/service-custom.webp">
+            <img src="/static/img/service-custom.webp" alt="A red earth road winding through green Rwandan hills" width="1200" height="900" loading="lazy" decoding="async" class="service-image">
+          </picture>
+        </a>
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Customized Travel</h3>
+            <span class="service-number">06</span>
+          </div>
+          <p>Have a unique itinerary? We organize flexible transportation experiences designed around your travel plans.</p>
+          <a href="#booking" class="service-link" data-service-preselect="Custom Journey">Design your journey <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Destinations -->
+<section id="destinations" class="relative overflow-hidden bg-navy section-pad text-white">
+  <div class="destination-orb pointer-events-none absolute -right-40 top-20 h-[460px] w-[460px] rounded-full border border-white/5" aria-hidden="true"></div>
+  <div class="destination-orb pointer-events-none absolute -right-16 top-44 h-[280px] w-[280px] rounded-full border border-gold/10" aria-hidden="true"></div>
+
+  <div class="container-shell relative">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-7" data-reveal>
+        <p class="eyebrow text-gold">02 — Destinations</p>
+        <h2 class="section-title section-title--light mt-4">Discover the beauty<br><span class="italic text-white/50">of Rwanda.</span></h2>
+      </div>
+      <div class="lg:col-span-5 lg:pb-2" data-reveal>
+        <p class="max-w-md text-[15px] leading-7 text-white/60">From vibrant city experiences to breathtaking natural landscapes, explore Rwanda with transportation you can rely on.</p>
+        <p class="mt-4 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/35">Transportation only · destinations arranged independently</p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-4 md:grid-cols-2 lg:mt-14 lg:grid-cols-12">
+      <a href="#booking" data-destination-preselect="Kigali" class="destination-card lg:col-span-7 lg:min-h-[560px]" aria-label="Request transportation to Kigali">
+        <picture class="absolute inset-0">
+          <source type="image/avif" srcset="/static/img/dest-kigali.avif">
+          <source type="image/webp" srcset="/static/img/dest-kigali.webp">
+          <img src="/static/img/dest-kigali.webp" alt="Kigali skyline at golden hour" width="1200" height="1000" loading="lazy" decoding="async" class="destination-image">
+        </picture>
+        <span class="destination-shade" aria-hidden="true"></span>
+        <span class="destination-top"><span>City</span><span class="destination-index">01</span></span>
+        <span class="destination-content">
+          <span class="destination-name">Kigali</span>
+          <span class="destination-copy">Rwanda’s clean, creative capital — a city of hilltop views, cafés and culture.</span>
+          <span class="destination-cta">Arrange transport <span>{{template "icon-arrow-up-right"}}</span></span>
+        </span>
+      </a>
+
+      <a href="#booking" data-destination-preselect="Akagera National Park" class="destination-card lg:col-span-5 lg:min-h-[560px]" aria-label="Request transportation to Akagera National Park">
+        <picture class="absolute inset-0">
+          <source type="image/avif" srcset="/static/img/dest-akagera.avif">
+          <source type="image/webp" srcset="/static/img/dest-akagera.webp">
+          <img src="/static/img/dest-akagera.webp" alt="Green hills and lakes across Akagera National Park" width="1200" height="1000" loading="lazy" decoding="async" class="destination-image">
+        </picture>
+        <span class="destination-shade" aria-hidden="true"></span>
+        <span class="destination-top"><span>National park</span><span class="destination-index">02</span></span>
+        <span class="destination-content">
+          <span class="destination-name">Akagera</span>
+          <span class="destination-copy">Savannah, wetlands and lakes along Rwanda’s eastern edge.</span>
+          <span class="destination-cta">Arrange transport <span>{{template "icon-arrow-up-right"}}</span></span>
+        </span>
+      </a>
+
+      <a href="#booking" data-destination-preselect="Volcanoes National Park" class="destination-card lg:col-span-4" aria-label="Request transportation to Volcanoes National Park">
+        <picture class="absolute inset-0">
+          <source type="image/avif" srcset="/static/img/dest-volcanoes.avif">
+          <source type="image/webp" srcset="/static/img/dest-volcanoes.webp">
+          <img src="/static/img/dest-volcanoes.webp" alt="The misty Virunga volcano range in Volcanoes National Park" width="1200" height="1000" loading="lazy" decoding="async" class="destination-image">
+        </picture>
+        <span class="destination-shade" aria-hidden="true"></span>
+        <span class="destination-top"><span>National park</span><span class="destination-index">03</span></span>
+        <span class="destination-content">
+          <span class="destination-name">Volcanoes</span>
+          <span class="destination-copy">Rwanda’s dramatic gorilla highlands in the northwest.</span>
+          <span class="destination-cta">Arrange transport <span>{{template "icon-arrow-up-right"}}</span></span>
+        </span>
+      </a>
+
+      <a href="#booking" data-destination-preselect="Lake Kivu" class="destination-card lg:col-span-4" aria-label="Request transportation to Lake Kivu">
+        <picture class="absolute inset-0">
+          <source type="image/avif" srcset="/static/img/dest-lake-kivu.avif">
+          <source type="image/webp" srcset="/static/img/dest-lake-kivu.webp">
+          <img src="/static/img/dest-lake-kivu.webp" alt="The calm shoreline of Lake Kivu beneath a large tree" width="1200" height="1000" loading="lazy" decoding="async" class="destination-image">
+        </picture>
+        <span class="destination-shade" aria-hidden="true"></span>
+        <span class="destination-top"><span>Lake</span><span class="destination-index">04</span></span>
+        <span class="destination-content">
+          <span class="destination-name">Lake Kivu</span>
+          <span class="destination-copy">Quiet shores and wide blue water in western Rwanda.</span>
+          <span class="destination-cta">Arrange transport <span>{{template "icon-arrow-up-right"}}</span></span>
+        </span>
+      </a>
+
+      <a href="#booking" data-destination-preselect="Nyungwe National Park" class="destination-card lg:col-span-4" aria-label="Request transportation to Nyungwe National Park">
+        <picture class="absolute inset-0">
+          <source type="image/avif" srcset="/static/img/dest-nyungwe.avif">
+          <source type="image/webp" srcset="/static/img/dest-nyungwe.webp">
+          <img src="/static/img/dest-nyungwe.webp" alt="Sunrise over the forested ridges of Nyungwe National Park" width="1200" height="1000" loading="lazy" decoding="async" class="destination-image">
+        </picture>
+        <span class="destination-shade" aria-hidden="true"></span>
+        <span class="destination-top"><span>Forest</span><span class="destination-index">05</span></span>
+        <span class="destination-content">
+          <span class="destination-name">Nyungwe</span>
+          <span class="destination-copy">Ancient rainforest, canopy trails and mountain air.</span>
+          <span class="destination-cta">Arrange transport <span>{{template "icon-arrow-up-right"}}</span></span>
+        </span>
+      </a>
+
+      <a href="#booking" data-destination-preselect="Musanze" class="destination-card md:col-span-2 lg:col-span-12 !min-h-[310px]" aria-label="Request transportation to Musanze">
+        <picture class="absolute inset-0">
+          <source type="image/avif" srcset="/static/img/dest-musanze.avif">
+          <source type="image/webp" srcset="/static/img/dest-musanze.webp">
+          <img src="/static/img/dest-musanze.webp" alt="Evening sun over the green hills around Musanze" width="1200" height="1000" loading="lazy" decoding="async" class="destination-image !object-[center_58%]">
+        </picture>
+        <span class="destination-shade" aria-hidden="true"></span>
+        <span class="destination-top"><span>Northern Rwanda</span><span class="destination-index">06</span></span>
+        <span class="destination-content destination-content--wide">
+          <span class="destination-name">Musanze</span>
+          <span class="destination-copy">A lively highland base beneath the volcanoes, surrounded by terraced green hills.</span>
+          <span class="destination-cta">Arrange transport <span>{{template "icon-arrow-up-right"}}</span></span>
+        </span>
+      </a>
+    </div>
+
+    <div class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-7 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+      <p class="max-w-xl text-sm leading-6 text-white/55">Planning a multi-stop journey across Rwanda? Share the route and we’ll help you shape the transportation.</p>
+      <a href="#booking" class="btn-outline-light shrink-0">Plan your route <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- About / Why choose us -->
+<section id="about" class="topography-bg relative overflow-hidden bg-ivory section-pad">
+  <div class="container-shell relative">
+    <div class="grid gap-14 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5 lg:self-start" data-reveal>
+        <p class="eyebrow text-gold-dark">03 — The difference</p>
+        <h2 class="section-title mt-4">More than<br><span class="italic text-navy/60">just a ride.</span></h2>
+        <p class="mt-6 max-w-md text-[15px] leading-7 text-ink/70">
+          The best journeys feel effortless. We pair local road knowledge with attentive, private service — from a quick city transfer to a long day on Rwanda’s scenic roads.
+        </p>
+
+        <div class="about-image-frame mt-10">
+          <picture>
+            <source type="image/avif" srcset="/static/img/why-safari-car.avif">
+            <source type="image/webp" srcset="/static/img/why-safari-car.webp">
+            <img src="/static/img/why-safari-car.webp" alt="A safari vehicle on a game drive in Akagera National Park" width="1400" height="1100" loading="lazy" decoding="async" class="h-full w-full object-cover">
+          </picture>
+          <div class="about-image-caption">
+            <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-white/55">On the road</span>
+            <p class="mt-2 font-display text-[22px] leading-tight text-white">Akagera,<br><span class="italic text-gold">Eastern Province.</span></p>
+          </div>
+          <span class="about-corner" aria-hidden="true"></span>
+        </div>
+
+        <div class="mt-8 border-l-2 border-gold pl-5">
+          <p class="font-display text-[23px] italic leading-snug text-navy">“Your journey, our priority — anytime, anywhere in Rwanda.”</p>
+          <p class="mt-2 text-[10px] font-bold uppercase tracking-[0.18em] text-muted">Our promise to every guest</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <p class="mb-2 max-w-lg text-[15px] leading-7 text-ink/65">Six things you can count on when you travel with our team.</p>
+        <ol class="benefit-list mt-6">
+          <li class="benefit-item">
+            <span class="benefit-number">01</span>
+            <div>
+              <h3 class="benefit-title">Available Anytime</h3>
+              <p class="benefit-copy">Whether your flight arrives early in the morning or late at night, our 24/7 availability keeps your journey moving.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-number">02</span>
+            <div>
+              <h3 class="benefit-title">Professional Local Drivers</h3>
+              <p class="benefit-copy">Travel with experienced drivers who understand Rwanda’s roads, destinations and local hospitality.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-number">03</span>
+            <div>
+              <h3 class="benefit-title">Comfortable Journeys</h3>
+              <p class="benefit-copy">Enjoy convenient private transportation designed to make every trip relaxed and enjoyable.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-number">04</span>
+            <div>
+              <h3 class="benefit-title">Reliable Service</h3>
+              <p class="benefit-copy">We value punctuality, clear communication and dependable transportation.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-number">05</span>
+            <div>
+              <h3 class="benefit-title">Flexible Travel</h3>
+              <p class="benefit-copy">From quick airport transfers to customized journeys across Rwanda, we adapt to your needs.</p>
+            </div>
+          </li>
+          <li class="benefit-item">
+            <span class="benefit-number">06</span>
+            <div>
+              <h3 class="benefit-title">Affordable Transportation</h3>
+              <p class="benefit-copy">Enjoy professional transportation with transparent pricing and options suited to your travel requirements.</p>
+            </div>
+          </li>
+        </ol>
+        <a href="#booking" class="btn-dark mt-9">Start your journey <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="relative overflow-hidden bg-white section-pad" aria-labelledby="process-title">
+  <div class="container-shell">
+    <div class="mx-auto max-w-2xl text-center" data-reveal>
+      <p class="eyebrow eyebrow--center justify-center text-gold-dark">A simple process</p>
+      <h2 id="process-title" class="section-title mt-4">From first message<br><span class="italic text-navy/60">to final mile.</span></h2>
+      <p class="mt-5 text-[15px] leading-7 text-ink/65">Three straightforward steps. No complicated booking process, and no surprise payment before we speak.</p>
+    </div>
+
+    <div class="process-grid mt-14 lg:mt-16">
+      <div class="process-step" data-reveal>
+        <div class="process-marker"><span>01</span></div>
+        <p class="process-label">Tell us</p>
+        <h3 class="process-title">Tell Us Your Journey</h3>
+        <p class="process-copy">Share your pickup location, destination, date and travel requirements.</p>
+      </div>
+      <div class="process-step" data-reveal>
+        <div class="process-marker"><span>02</span></div>
+        <p class="process-label">We confirm</p>
+        <h3 class="process-title">Receive Confirmation</h3>
+        <p class="process-copy">Our team reviews your request and contacts you to confirm availability and pricing.</p>
+      </div>
+      <div class="process-step" data-reveal>
+        <div class="process-marker"><span>03</span></div>
+        <p class="process-label">You travel</p>
+        <h3 class="process-title">Enjoy Your Ride</h3>
+        <p class="process-copy">Meet your driver and enjoy a smooth, comfortable journey.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-center gap-4 text-center" data-reveal>
+      <a href="#booking" class="btn-primary">Request your journey <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span></a>
+      <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">A request first · confirmation follows</p>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials / honest social proof -->
+<section id="reviews" class="topography-bg relative overflow-hidden bg-ivory section-pad">
+  <div class="container-shell relative">
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-16">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="eyebrow text-gold-dark">Guest stories</p>
+        <h2 class="section-title mt-4">Trusted for<br><span class="italic text-navy/60">every journey.</span></h2>
+        <p class="mt-6 max-w-md text-[15px] leading-7 text-ink/70">
+          We believe trust should be earned, not invented. Only genuine guest feedback — shared with permission — will appear here.
+        </p>
+        {{if .Business.GoogleReviewsURL}}
+        <a href="{{.Business.GoogleReviewsURL}}" target="_blank" rel="noopener noreferrer" class="link-arrow mt-6">Read our Google reviews <span>{{template "icon-arrow-up-right"}}</span></a>
+        {{else}}
+        <p class="mt-6 text-[10px] font-semibold uppercase tracking-[0.16em] text-muted">Verified reviews only · published with permission</p>
+        {{end}}
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        {{if .Testimonials}}
+        <div class="grid gap-4 sm:grid-cols-2">
+          {{range .Testimonials}}
+          <figure class="testimonial-card">
+            <span class="testimonial-quote">{{template "icon-quote"}}</span>
+            <blockquote class="mt-5 font-display text-[22px] leading-[1.45] text-navy">{{.Quote}}</blockquote>
+            <figcaption class="mt-6 border-t border-line pt-4">
+              <span class="block text-sm font-bold text-navy">{{.Name}}</span>
+              {{with .Context}}<span class="mt-1 block text-xs text-muted">{{.}}</span>{{end}}
+              {{with .Source}}<span class="mt-1 block text-[9px] font-semibold uppercase tracking-[0.16em] text-gold-dark">Verified via {{.}}</span>{{end}}
+            </figcaption>
+          </figure>
+          {{end}}
+        </div>
+        {{else}}
+        <!-- Reusable testimonial component: adding permissioned entries to models.Testimonials will render them here automatically. -->
+        <div class="testimonial-placeholder">
+          <span class="absolute right-8 top-8 font-display text-[150px] leading-none text-white/[0.05]" aria-hidden="true">”</span>
+          <div class="relative z-10">
+            <span class="inline-flex h-10 w-10 items-center justify-center border border-gold/30 text-gold">
+              <span class="inline-flex h-5 w-5 [&>svg]:h-full [&>svg]:w-full">{{template "icon-quote"}}</span>
+            </span>
+            <p class="mt-7 text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Verified guest stories, coming soon</p>
+            <p class="mt-4 max-w-lg font-display text-[clamp(1.65rem,3vw,2.35rem)] leading-[1.35] text-white">
+              An honest review is worth more than a perfect one.
+            </p>
+            <p class="mt-4 max-w-md text-sm leading-7 text-white/55">
+              No reviews have been published yet. When our guests share their experiences, their verified words will live here — with their permission.
+            </p>
+            <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+              <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-primary !bg-gold-light">
+                <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+                Share your experience
+              </a>
+              <a href="#booking" class="btn-outline-light">Book your journey</a>
+            </div>
+            <p class="mt-6 text-[10px] uppercase tracking-[0.16em] text-white/30">No invented names · no borrowed reviews · no fake ratings</p>
+          </div>
+        </div>
+        {{end}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="cta-title">
+  <picture class="absolute inset-0 -z-20">
+    <source type="image/avif" srcset="/static/img/cta-rwanda.avif">
+    <source type="image/webp" srcset="/static/img/cta-rwanda.webp">
+    <img src="/static/img/cta-rwanda.webp" alt="Sunrise over the forested hills of Nyungwe National Park" width="2200" height="1100" loading="lazy" decoding="async" class="h-full w-full object-cover object-center">
+  </picture>
+  <div class="cta-overlay absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="container-shell relative flex min-h-[560px] flex-col items-center justify-center py-20 text-center sm:py-24">
+    <p class="eyebrow eyebrow--center justify-center text-gold-light" data-reveal>Your next chapter</p>
+    <h2 id="cta-title" class="section-title section-title--light mt-5 max-w-3xl" data-reveal>Ready to explore<br><span class="italic text-gold">Rwanda?</span></h2>
+    <p class="mt-6 max-w-xl text-[15px] leading-7 text-white/65" data-reveal>Whether you’re arriving in Kigali, heading out on safari, or exploring the country, we’re ready to take you there.</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-reveal>
+      <a href="#booking" class="btn-primary">Book Your Ride <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span></a>
+      <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline-light">
+        <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <p class="mt-8 inline-flex items-center gap-2 border-t border-white/15 px-2 pt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50" data-reveal>
+      <span class="live-dot live-dot--small" aria-hidden="true"></span>
+      Available 24 hours a day · 7 days a week
+    </p>
+    <p class="mt-6 text-[9px] uppercase tracking-[0.24em] text-white/30">Kigali · 1°56′S 30°03′E</p>
+  </div>
+</section>
+
+<!-- FAQ + contact -->
+<section id="faq" class="bg-white section-pad" aria-labelledby="faq-title">
+  <div class="container-shell">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="eyebrow text-gold-dark">Good to know</p>
+        <h2 id="faq-title" class="section-title mt-4">Questions,<br><span class="italic text-navy/60">answered.</span></h2>
+        <p class="mt-6 max-w-md text-[15px] leading-7 text-ink/70">A few things travellers ask us before they arrive. If your question isn’t here, our team is a message away.</p>
+
+        <div id="contact" class="contact-card mt-9">
+          <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+            <div>
+              <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-gold">Talk to a human</p>
+              <h3 class="mt-2 font-display text-[24px] leading-tight text-white">We’re here, around the clock.</h3>
+            </div>
+            <span class="live-dot mt-2 shrink-0" aria-hidden="true"></span>
+          </div>
+          <div class="mt-5 space-y-4 text-sm">
+            <a href="tel:{{.Business.PhoneHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-phone"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Call</span>{{.Business.PhoneDisplay}}</span>
+            </a>
+            <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <span class="contact-icon">{{template "icon-whatsapp"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">WhatsApp</span>Chat with our team</span>
+            </a>
+            <a href="{{.Business.EmailHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-mail"}}</span>
+              <span class="break-all"><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Email</span>{{.Business.Email}}</span>
+            </a>
+            <div class="flex items-start gap-3 text-white/60">
+              <span class="contact-icon">{{template "icon-clock"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Hours</span>{{.Business.Hours}}</span>
+            </div>
+            <div class="flex items-start gap-3 text-white/60">
+              <span class="contact-icon">{{template "icon-map-pin"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Based in</span>{{.Business.Location}} · Nationwide</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <div class="faq-list">
+          {{range $index, $faq := .FAQs}}
+          <details class="faq-item" {{if eq $index 0}}open{{end}}>
+            <summary class="faq-summary">
+              <span class="faq-number">{{printf "%02d" (add $index 1)}}</span>
+              <span class="faq-question">{{$faq.Question}}</span>
+              <span class="faq-plus" aria-hidden="true">{{template "icon-plus"}}</span>
+            </summary>
+            <div class="faq-answer"><p>{{$faq.Answer}}</p></div>
+          </details>
+          {{end}}
+        </div>
+        <div class="mt-8 border border-line bg-ivory px-5 py-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div>
+            <p class="font-display text-[20px] text-navy">Still deciding?</p>
+            <p class="mt-1 text-sm text-ink/60">Send your route and we’ll help with the rest.</p>
+          </div>
+          <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-dark mt-4 shrink-0 sm:mt-0">
+            <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+            Ask us anything
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}

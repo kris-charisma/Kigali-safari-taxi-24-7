@@ -1,0 +1,179 @@
+{{define "booking-form"}}
+<div class="booking-form-panel" id="booking-form-panel">
+  <div class="flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-start sm:justify-between">
+    <div>
+      <p class="eyebrow text-gold-dark">Journey request</p>
+      <h3 id="booking-form-title" class="mt-2 font-display text-[27px] leading-tight text-navy">Tell us about your journey</h3>
+      <p class="mt-2 text-sm leading-6 text-ink/65">This form is a request, not a confirmed booking, and no payment is taken now. Our team will confirm availability and pricing directly.</p>
+    </div>
+    <span class="inline-flex w-fit shrink-0 items-center gap-2 border border-line px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-success">
+      <span class="live-dot live-dot--dark" aria-hidden="true"></span>
+      Desk open 24/7
+    </span>
+  </div>
+
+  {{if .Form.GeneralError}}
+  <div class="mt-5 flex gap-3 border-l-2 border-red-700 bg-red-50 px-4 py-3 text-sm leading-6 text-red-900" role="alert">
+    <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 [&>svg]:h-full [&>svg]:w-full">{{template "icon-shield-check"}}</span>
+    <p>{{.Form.GeneralError}}</p>
+  </div>
+  {{end}}
+
+  <form action="/booking" method="post"
+        hx-post="/booking" hx-target="#booking-form-shell" hx-swap="innerHTML"
+        hx-disabled-elt="find button[type='submit']"
+        class="mt-6" data-booking-form>
+    <input type="hidden" name="_csrf" value="{{.Form.Token}}">
+    <div class="hp-field" aria-hidden="true">
+      <label for="company_website">Company website</label>
+      <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+    </div>
+
+    <fieldset>
+      <legend class="sr-only">Journey details</legend>
+      <div class="grid gap-x-4 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="form-field sm:col-span-2">
+          <label for="pickup" class="field-label">Pickup location <span class="field-required" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <div class="field-control">
+            <span class="field-icon" aria-hidden="true">{{template "icon-map-pin"}}</span>
+            <input class="field-input field-input--with-icon {{if hasError .Form.Errors "pickup"}}field-input--error{{end}}" id="pickup" name="pickup" type="text"
+                   value="{{.Form.Values.Pickup}}" placeholder="e.g. Kigali International Airport" autocomplete="off"
+                   required maxlength="160" aria-invalid="{{if hasError .Form.Errors "pickup"}}true{{else}}false{{end}}"
+                   {{with errorFor .Form.Errors "pickup"}}aria-describedby="pickup-error"{{end}}>
+          </div>
+          {{with errorFor .Form.Errors "pickup"}}<p class="field-error" id="pickup-error">{{.}}</p>{{end}}
+        </div>
+
+        <div class="form-field sm:col-span-2">
+          <label for="destination" class="field-label">Destination <span class="field-required" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <div class="field-control">
+            <span class="field-icon" aria-hidden="true">{{template "icon-map"}}</span>
+            <input class="field-input field-input--with-icon {{if hasError .Form.Errors "destination"}}field-input--error{{end}}" id="destination" name="destination" type="text"
+                   value="{{.Form.Values.Destination}}" placeholder="e.g. Volcanoes National Park" autocomplete="off"
+                   required maxlength="160" aria-invalid="{{if hasError .Form.Errors "destination"}}true{{else}}false{{end}}"
+                   {{with errorFor .Form.Errors "destination"}}aria-describedby="destination-error"{{end}}>
+          </div>
+          {{with errorFor .Form.Errors "destination"}}<p class="field-error" id="destination-error">{{.}}</p>{{end}}
+        </div>
+
+        <div class="form-field">
+          <label for="pickup_date" class="field-label">Pickup date <span class="field-required" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input class="field-input {{if hasError .Form.Errors "pickup_date"}}field-input--error{{end}}" id="pickup_date" name="pickup_date" type="date"
+                 value="{{.Form.Values.PickupDate}}" min="{{.Form.MinDate}}" required
+                 aria-invalid="{{if hasError .Form.Errors "pickup_date"}}true{{else}}false{{end}}"
+                 {{with errorFor .Form.Errors "pickup_date"}}aria-describedby="pickup-date-error"{{end}}>
+          {{with errorFor .Form.Errors "pickup_date"}}<p class="field-error" id="pickup-date-error">{{.}}</p>{{end}}
+        </div>
+
+        <div class="form-field">
+          <label for="pickup_time" class="field-label">Pickup time <span class="field-required" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input class="field-input {{if hasError .Form.Errors "pickup_time"}}field-input--error{{end}}" id="pickup_time" name="pickup_time" type="time"
+                 value="{{.Form.Values.PickupTime}}" required
+                 aria-invalid="{{if hasError .Form.Errors "pickup_time"}}true{{else}}false{{end}}"
+                 {{with errorFor .Form.Errors "pickup_time"}}aria-describedby="pickup-time-error"{{end}}>
+          {{with errorFor .Form.Errors "pickup_time"}}<p class="field-error" id="pickup-time-error">{{.}}</p>{{end}}
+        </div>
+
+        <div class="form-field">
+          <label for="passengers" class="field-label">Passengers <span class="field-required" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <div class="field-control">
+            <span class="field-icon" aria-hidden="true">{{template "icon-users"}}</span>
+            <input class="field-input field-input--with-icon {{if hasError .Form.Errors "passengers"}}field-input--error{{end}}" id="passengers" name="passengers" type="number"
+                   value="{{.Form.Values.Passengers}}" min="1" max="20" inputmode="numeric" required
+                   aria-invalid="{{if hasError .Form.Errors "passengers"}}true{{else}}false{{end}}"
+                   {{with errorFor .Form.Errors "passengers"}}aria-describedby="passengers-error"{{end}}>
+          </div>
+          {{with errorFor .Form.Errors "passengers"}}<p class="field-error" id="passengers-error">{{.}}</p>{{end}}
+        </div>
+
+        <div class="form-field">
+          <label for="service_type" class="field-label">Service type <span class="field-required" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <div class="field-control">
+            <select class="field-input field-select {{if hasError .Form.Errors "service_type"}}field-input--error{{end}}" id="service_type" name="service_type" required
+                    aria-invalid="{{if hasError .Form.Errors "service_type"}}true{{else}}false{{end}}"
+                    {{with errorFor .Form.Errors "service_type"}}aria-describedby="service-type-error"{{end}}>
+              {{range .Form.ServiceTypes}}
+              <option value="{{.}}" {{if selected $.Form.Values.ServiceType .}}selected{{end}}>{{.}}</option>
+              {{end}}
+            </select>
+            <span class="field-chevron" aria-hidden="true">{{template "icon-chevron-down"}}</span>
+          </div>
+          {{with errorFor .Form.Errors "service_type"}}<p class="field-error" id="service-type-error">{{.}}</p>{{end}}
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="my-6 h-px bg-line" aria-hidden="true"></div>
+
+    <fieldset>
+      <legend class="mb-5 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+        <span class="inline-block h-px w-5 bg-gold" aria-hidden="true"></span>
+        Your contact details
+      </legend>
+      <div class="grid gap-x-4 gap-y-5 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="form-field sm:col-span-2">
+          <label for="full_name" class="field-label">Full name <span class="field-required" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input class="field-input {{if hasError .Form.Errors "full_name"}}field-input--error{{end}}" id="full_name" name="full_name" type="text"
+                 value="{{.Form.Values.FullName}}" autocomplete="name" required maxlength="100"
+                 aria-invalid="{{if hasError .Form.Errors "full_name"}}true{{else}}false{{end}}"
+                 {{with errorFor .Form.Errors "full_name"}}aria-describedby="full-name-error"{{end}}>
+          {{with errorFor .Form.Errors "full_name"}}<p class="field-error" id="full-name-error">{{.}}</p>{{end}}
+        </div>
+
+        <div class="form-field">
+          <label for="phone" class="field-label">Phone / WhatsApp <span class="field-required" aria-hidden="true">*</span><span class="sr-only"> (required)</span></label>
+          <input class="field-input {{if hasError .Form.Errors "phone"}}field-input--error{{end}}" id="phone" name="phone" type="tel"
+                 value="{{.Form.Values.Phone}}" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="+250 ..."
+                 aria-invalid="{{if hasError .Form.Errors "phone"}}true{{else}}false{{end}}"
+                 {{with errorFor .Form.Errors "phone"}}aria-describedby="phone-error"{{end}}>
+          {{with errorFor .Form.Errors "phone"}}<p class="field-error" id="phone-error">{{.}}</p>{{end}}
+        </div>
+
+        <div class="form-field">
+          <label for="email" class="field-label">Email <span class="normal-case tracking-normal font-medium text-mist">(optional)</span></label>
+          <input class="field-input {{if hasError .Form.Errors "email"}}field-input--error{{end}}" id="email" name="email" type="email"
+                 value="{{.Form.Values.Email}}" autocomplete="email" maxlength="254"
+                 aria-invalid="{{if hasError .Form.Errors "email"}}true{{else}}false{{end}}"
+                 {{with errorFor .Form.Errors "email"}}aria-describedby="email-error"{{end}}>
+          {{with errorFor .Form.Errors "email"}}<p class="field-error" id="email-error">{{.}}</p>{{end}}
+        </div>
+
+        <div class="form-field sm:col-span-2 xl:col-span-4">
+          <label for="details" class="field-label">Additional travel details <span class="normal-case tracking-normal font-medium text-mist">(optional)</span></label>
+          <textarea class="field-input min-h-[92px] resize-y {{if hasError .Form.Errors "details"}}field-input--error{{end}}" id="details" name="details" rows="3"
+                    maxlength="2000" placeholder="Flight number, luggage, child seat, multiple stops, or anything that would help us prepare."
+                    aria-invalid="{{if hasError .Form.Errors "details"}}true{{else}}false{{end}}"
+                    {{with errorFor .Form.Errors "details"}}aria-describedby="details-error"{{end}}>{{.Form.Values.Details}}</textarea>
+          {{with errorFor .Form.Errors "details"}}<p class="field-error" id="details-error">{{.}}</p>{{end}}
+        </div>
+      </div>
+    </fieldset>
+
+    <div class="mt-6 flex flex-col gap-5 border-t border-line pt-5 md:flex-row md:items-center md:justify-between">
+      <div class="max-w-md">
+        <label class="flex cursor-pointer items-start gap-3 text-[13px] leading-5 text-ink/75" for="consent">
+          <input class="field-checkbox mt-0.5" id="consent" name="consent" type="checkbox" {{if .Form.Values.Consent}}checked{{end}}
+                 aria-invalid="{{if hasError .Form.Errors "consent"}}true{{else}}false{{end}}"
+                 {{with errorFor .Form.Errors "consent"}}aria-describedby="consent-error"{{end}}>
+          <span>I agree to be contacted about this journey request.</span>
+        </label>
+        {{with errorFor .Form.Errors "consent"}}<p class="field-error mt-1 pl-7" id="consent-error">{{.}}</p>{{end}}
+      </div>
+      <div class="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+        <p class="flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.13em] text-muted sm:justify-start">
+          <span class="inline-flex h-3.5 w-3.5 text-success [&>svg]:h-full [&>svg]:w-full">{{template "icon-shield-check"}}</span>
+          Request only · no payment
+        </p>
+        <button type="submit" class="btn-primary min-w-[190px]">
+          <span class="submit-label">Request a Booking</span>
+          <span class="htmx-indicator items-center gap-2">
+            <svg class="h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.5" opacity=".25"/><path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+            Sending
+          </span>
+          <span class="submit-arrow inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+        </button>
+      </div>
+    </div>
+  </form>
+</div>
+{{end}}

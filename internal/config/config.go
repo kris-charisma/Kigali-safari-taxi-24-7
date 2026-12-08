@@ -1,0 +1,166 @@
+package config
+
+import (
+	"crypto/rand"
+	"encoding/base64"
+	"errors"
+	"fmt"
+	"os"
+	"strconv"
+	"strings"
+	"time"
+)
+
+// Config contains the runtime configuration for the application.
+type Config struct {
+	Environment      string
+	Port             string
+	SiteURL          string
+	TemplatesDir     string
+	StaticDir        string
+	BookingsFile     string
+	CSRFSecret       []byte
+	CSRFSecretSource string
+	SecureCookies    bool
+	TrustProxy       bool
+
+	BookingRateCount  int
+	BookingRateWindow time.Duration
+
+	PhoneDisplay     string
+	PhoneE164        string
+	WhatsAppNumber   string
+	Email            string
+	GoogleReviewsURL string
+
+	SMTPHost     string
+	SMTPPort     string
+	SMTPUsername string
+	SMTPPassword string
+	SMTPFrom     string
+	SMTPTo       string
+	SMTPEnabled  bool
+
+	GeneratedCSRFSecret bool
+}
+
+// Load reads configuration from the environment, applying safe local defaults.
+func Load() (Config, error) {
+	cfg := Config{
+		Environment:       env("APP_ENV", "development"),
+		Port:              env("PORT", "8080"),
+		SiteURL:           strings.TrimRight(env("SITE_URL", "http://localhost:8080"), "/"),
+		TemplatesDir:      env("TEMPLATES_DIR", "templates"),
+		StaticDir:         env("STATIC_DIR", "static"),
+		BookingsFile:      env("BOOKINGS_FILE", "data/bookings.jsonl"),
+		SecureCookies:     envBool("COOKIE_SECURE", env("APP_ENV", "development") == "production"),
+		TrustProxy:        envBool("TRUST_PROXY", false),
+		BookingRateCount:  envInt("BOOKING_RATE_COUNT", 10),
+		BookingRateWindow: envDuration("BOOKING_RATE_WINDOW", 15*time.Minute),
+		PhoneDisplay:      env("PHONE_DISPLAY", "+250 788 474 424"),
+		PhoneE164:         env("PHONE_E164", "+250788474424"),
+		WhatsAppNumber:    env("WHATSAPP_NUMBER", "250788474424"),
+		Email:             env("CONTACT_EMAIL", "kigalisafari.taxi@gmail.com"),
+		GoogleReviewsURL:  env("GOOGLE_REVIEWS_URL", ""),
+
+		SMTPHost:     env("SMTP_HOST", ""),
+		SMTPPort:     env("SMTP_PORT", "587"),
+		SMTPUsername: env("SMTP_USERNAME", ""),
+		SMTPPassword: env("SMTP_PASSWORD", ""),
+		SMTPFrom:     env("SMTP_FROM", ""),
+		SMTPTo:       env("SMTP_TO", ""),
+	}
+
+	if cfg.Port == "" {
+		return Config{}, errors.New("PORT must not be empty")
+	}
+	if !strings.HasPrefix(cfg.SiteURL, "http://") && !strings.HasPrefix(cfg.SiteURL, "https://") {
+		return Config{}, fmt.Errorf("SITE_URL must include an http or https scheme")
+	}
+	if cfg.Environment == "production" && strings.HasPrefix(cfg.SiteURL, "http://") {
+		return Config{}, errors.New("SITE_URL must use https in production")
+	}
+	if cfg.BookingRateCount < 1 {
+		return Config{}, errors.New("BOOKING_RATE_COUNT must be at least 1")
+	}
+	if cfg.BookingRateWindow < time.Minute {
+		return Config{}, errors.New("BOOKING_RATE_WINDOW must be at least one minute")
+	}
+
+	secret := os.Getenv("CSRF_SECRET")
+	if secret == "" {
+		if cfg.IsProduction() {
+			return Config{}, errors.New("CSRF_SECRET must be set in production")
+		}
+		raw := make([]byte, 32)
+		if _, err := rand.Read(raw); err != nil {
+			return Config{}, fmt.Errorf("generate CSRF secret: %w", err)
+		}
+		cfg.CSRFSecret = []byte(base64.RawURLEncoding.EncodeToString(raw))
+		cfg.CSRFSecretSource = "generated"
+		cfg.GeneratedCSRFSecret = true
+	} else {
+		if len(secret) < 32 {
+			return Config{}, errors.New("CSRF_SECRET must be at least 32 characters")
+		}
+		cfg.CSRFSecret = []byte(secret)
+		cfg.CSRFSecretSource = "environment"
+	}
+
+	// SMTP is enabled only when all required fields are present; otherwise the
+	// booking flow still works and just skips the email notification.
+	cfg.SMTPEnabled = cfg.SMTPHost != "" && cfg.SMTPUsername != "" &&
+		cfg.SMTPPassword != "" && cfg.SMTPTo != ""
+	if cfg.SMTPFrom == "" {
+		cfg.SMTPFrom = cfg.SMTPUsername
+	}
+
+	return cfg, nil
+}
+
+func (c Config) IsProduction() bool {
+	return c.Environment == "production"
+}
+
+func env(key, fallback string) string {
+	if value, ok := os.LookupEnv(key); ok && strings.TrimSpace(value) != "" {
+		return strings.TrimSpace(value)
+	}
+	return fallback
+}
+
+func envBool(key string, fallback bool) bool {
+	value, ok := os.LookupEnv(key)
+	if !ok || strings.TrimSpace(value) == "" {
+		return fallback
+	}
+	parsed, err := strconv.ParseBool(strings.TrimSpace(value))
+	if err != nil {
+		return fallback
+	}
+	return parsed
+}
+
+func envInt(key string, fallback int) int {
+	value, ok := os.LookupEnv(key)
+	if !ok || strings.TrimSpace(value) == "" {
+		return fallback
+	}
+	parsed, err := strconv.Atoi(strings.TrimSpace(value))
+	if err != nil {
+		return fallback
+	}
+	return parsed
+}
+
+func envDuration(key string, fallback time.Duration) time.Duration {
+	value, ok := os.LookupEnv(key)
+	if !ok || strings.TrimSpace(value) == "" {
+		return fallback
+	}
+	parsed, err := time.ParseDuration(strings.TrimSpace(value))
+	if err != nil {
+		return fallback
+	}
+	return parsed
+}

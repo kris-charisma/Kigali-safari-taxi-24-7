@@ -1,0 +1,60 @@
+{{define "base"}}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101F33">
+  <title>{{.Title}}</title>
+  <meta name="description" content="{{.Description}}">
+  <link rel="canonical" href="{{.CanonicalURL}}">
+  {{if .ErrorCode}}<meta name="robots" content="noindex, nofollow">{{else}}<meta name="robots" content="index, follow, max-image-preview:large">{{end}}
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kigali Safari Taxi 24/7">
+  <meta property="og:title" content="{{.Title}}">
+  <meta property="og:description" content="{{.Description}}">
+  <meta property="og:url" content="{{.CanonicalURL}}">
+  <meta property="og:image" content="{{.OGImageURL}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A scenic view of Kigali city and the rolling green hills of Rwanda">
+  <meta property="og:locale" content="en_RW">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{.Title}}">
+  <meta name="twitter:description" content="{{.Description}}">
+  <meta name="twitter:image" content="{{.OGImageURL}}">
+
+  <link rel="icon" href="/static/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/apple-touch-icon.png" sizes="180x180">
+
+  <link rel="preload" href="/static/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/dm-serif-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+  {{if eq .CurrentPage "home"}}
+  <link rel="preload" href="/static/img/hero-1280.avif" as="image" type="image/avif" fetchpriority="high">
+  {{end}}
+
+  <link rel="stylesheet" href="/static/css/app.css">
+  <script src="/static/vendor/htmx.min.js" defer></script>
+  <script src="/static/js/site.js" defer></script>
+  {{if .JSONLD}}
+  <script type="application/ld+json" nonce="{{.CSPNonce}}">{{.JSONLD}}</script>
+  {{end}}
+</head>
+<body class="bg-ivory font-sans text-ink antialiased">
+  <a href="#main" class="skip-link">Skip to main content</a>
+
+  {{template "announcement" .}}
+  {{template "navbar" .}}
+
+  <main id="main">
+    {{template "content" .}}
+  </main>
+
+  {{template "footer" .}}
+
+  <div class="htmx-settling" hidden aria-hidden="true"></div>
+</body>
+</html>
+{{end}}

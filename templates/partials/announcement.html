@@ -1,0 +1,19 @@
+{{define "announcement"}}
+<div class="relative z-[60] border-b border-white/10 bg-navy-deep text-white">
+  <div class="container-shell flex h-9 items-center justify-between gap-5">
+    <p class="flex min-w-0 items-center gap-2.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-white/75 sm:text-[10px]">
+      <span class="live-dot live-dot--small shrink-0" aria-hidden="true"></span>
+      <span class="truncate">Available 24/7</span>
+      <span class="hidden text-white/30 md:inline" aria-hidden="true">|</span>
+      <span class="hidden truncate text-white/55 md:inline">Private transfers &amp; safari transportation across Rwanda</span>
+    </p>
+    <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer"
+       class="group inline-flex shrink-0 items-center gap-2 text-[9px] font-semibold uppercase tracking-[0.14em] text-gold-light transition-colors hover:text-white sm:text-[10px]">
+      <span class="inline-flex h-3.5 w-3.5 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+      <span>WhatsApp</span>
+      <span class="hidden text-white/55 sm:inline">{{.Business.PhoneDisplay}}</span>
+      <span class="inline-flex h-3 w-3 opacity-60 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-up-right"}}</span>
+    </a>
+  </div>
+</div>
+{{end}}

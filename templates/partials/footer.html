@@ -1,0 +1,88 @@
+{{define "footer"}}
+<footer class="relative isolate overflow-hidden bg-navy-deep text-white">
+  <div class="pointer-events-none absolute inset-0 opacity-[0.055]" style="background-image:url('/static/img/topography.svg');background-size:640px" aria-hidden="true"></div>
+  <span class="pointer-events-none absolute -bottom-8 right-0 select-none font-display text-[22vw] leading-none text-white/[0.025]" aria-hidden="true">RWANDA</span>
+
+  <div class="container-shell relative z-10">
+    <div class="grid gap-12 border-b border-white/10 py-16 lg:grid-cols-12 lg:py-20">
+      <div class="lg:col-span-4">
+        <a href="/" class="inline-flex items-center gap-4" aria-label="Kigali Safari Taxi 24/7 — home">
+          <img src="/static/img/logo.png" alt="Kigali Safari Taxi 24/7" class="h-16 w-auto sm:h-20" width="1254" height="1254" loading="lazy" decoding="async">
+          <span class="min-w-0 leading-none">
+            <span class="block truncate font-display text-[19px] leading-none tracking-[-0.01em] text-white sm:text-[21px]">Kigali Safari</span>
+            <span class="mt-1.5 whitespace-nowrap text-[8px] font-bold uppercase tracking-[0.2em] text-gold sm:text-[9px]">Taxi 24/7</span>
+          </span>
+        </a>
+        <p class="mt-6 max-w-sm font-display text-[26px] leading-[1.2] text-white/90">
+          Your journey, our priority –
+          <span class="italic text-gold">anytime, anywhere in Rwanda.</span>
+        </p>
+        <p class="mt-5 max-w-sm text-sm leading-7 text-white/55">
+          Private airport transfers, dependable city transportation and comfortable safari journeys, guided by local knowledge.
+        </p>
+        <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-gold-light transition hover:text-white">
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+          Start a conversation
+        </a>
+      </div>
+
+      <div class="grid gap-10 sm:grid-cols-3 lg:col-span-8 lg:pl-10">
+        <div>
+          <h2 class="footer-heading">Explore</h2>
+          <ul class="mt-5 space-y-3 text-sm text-white/60">
+            <li><a href="/#services" class="footer-link">Our services</a></li>
+            <li><a href="/#destinations" class="footer-link">Destinations</a></li>
+            <li><a href="/#about" class="footer-link">Why travel with us</a></li>
+            <li><a href="/#reviews" class="footer-link">Guest stories</a></li>
+            <li><a href="/#faq" class="footer-link">Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="footer-heading">Journeys</h2>
+          <ul class="mt-5 space-y-3 text-sm text-white/60">
+            <li><a href="/#booking" class="footer-link" data-service-preselect="Airport Transfer">Airport transfers</a></li>
+            <li><a href="/#booking" class="footer-link" data-service-preselect="Private Taxi">Private taxi</a></li>
+            <li><a href="/#booking" class="footer-link" data-service-preselect="City Tour">Kigali city tours</a></li>
+            <li><a href="/#booking" class="footer-link" data-service-preselect="Safari Transfer">Safari transfers</a></li>
+            <li><a href="/#booking" class="footer-link" data-service-preselect="Hotel Transfer">Hotel transfers</a></li>
+          </ul>
+        </div>
+        <div id="footer-contact">
+          <h2 class="footer-heading">Contact</h2>
+          <ul class="mt-5 space-y-4 text-sm text-white/60">
+            <li>
+              <a href="tel:{{.Business.PhoneHref}}" class="group flex gap-3 transition hover:text-white">
+                <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-phone"}}</span>
+                {{.Business.PhoneDisplay}}
+              </a>
+            </li>
+            <li>
+              <a href="{{.Business.EmailHref}}" class="group flex gap-3 break-all transition hover:text-white">
+                <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-mail"}}</span>
+                {{.Business.Email}}
+              </a>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-map-pin"}}</span>
+              Kigali, Rwanda · Nationwide service
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-clock"}}</span>
+              {{.Business.Hours}}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid gap-4 py-7 text-[11px] text-white/40 sm:grid-cols-3 sm:items-center">
+      <p>© {{.Year}} Kigali Safari Taxi 24/7. All rights reserved.</p>
+      <a href="https://wa.me/250788800813" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-self-center gap-1.5 uppercase tracking-[0.14em] transition hover:text-white" aria-label="Chat with developer Chris Toussaint on WhatsApp">
+        <span class="inline-flex h-3.5 w-3.5 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+        Developed by <span class="text-gold">Chris Toussaint</span>
+      </a>
+      <span class="justify-self-end uppercase tracking-[0.14em]">Kigali · Rwanda</span>
+    </div>
+  </div>
+</footer>
+{{end}}

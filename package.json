@@ -1,0 +1,45 @@
+{
+  "name": "kigali-safari-taxi",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium website for Kigali Safari Taxi 24/7",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/app.css -o ./static/css/app.css --minify",
+    "watch:css": "tailwindcss -i ./src/app.css -o ./static/css/app.css --watch",
+    "optimize:images": "node ./scripts/optimize-images.mjs",
+    "brand:assets": "node ./scripts/generate-brand-assets.mjs",
+    "build": "npm run build:css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "htmx.org": "^2.0.11",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  },
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "dependencies": {
+    "detect-libc": "^2.1.2",
+    "enhanced-resolve": "^5.27.2",
+    "graceful-fs": "^4.2.12",
+    "is-extglob": "^2.1.1",
+    "is-glob": "^4.0.3",
+    "jiti": "^2.7.0",
+    "lightningcss": "^1.33.0",
+    "lightningcss-win32-x64-msvc": "^1.33.0",
+    "magic-string": "^1.4.5",
+    "mri": "^1.2.0",
+    "node-addon-api": "^7.1.1",
+    "picocolors": "^1.1.1",
+    "picomatch": "^4.0.7",
+    "semver": "^7.8.6",
+    "source-map-js": "^1.3.0",
+    "tapable": "^2.3.6",
+    "tslib": "^2.9.1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

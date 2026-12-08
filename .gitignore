@@ -1,0 +1,28 @@
+# Build output
+/server.exe
+/server.exe~
+/server.log
+/bin/
+*.exe
+*.test
+*.prof
+coverage.out
+
+# Booking requests contain personal information and must never be committed.
+/data/*
+!/data/.gitkeep
+
+# Local environment and editor settings
+.env
+.env.local
+.env.*.local
+.vscode/
+.idea/
+
+# Dependencies (install with npm ci)
+/node_modules/
+
+# Operating-system noise
+.DS_Store
+Thumbs.db
+desktop.ini
