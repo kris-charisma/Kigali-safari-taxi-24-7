@@ -328,9 +328,10 @@ func (h *Handlers) Sitemap(w http.ResponseWriter, r *http.Request) {
 func (h *Handlers) Health(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", "application/json; charset=utf-8")
 	w.Header().Set("Cache-Control", "no-store")
-	_ = json.NewEncoder(w).Encode(map[string]string{
-		"status": "ok",
-		"time":   h.now().UTC().Format(time.RFC3339),
+	_ = json.NewEncoder(w).Encode(map[string]any{
+		"status":              "ok",
+		"time":                h.now().UTC().Format(time.RFC3339),
+		"email_notifications": h.mailer != nil,
 	})
 }
 

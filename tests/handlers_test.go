@@ -262,7 +262,7 @@ func TestPublicPagesAndSEOEndpoints(t *testing.T) {
 		if resp.StatusCode != http.StatusOK {
 			t.Fatalf("expected 200, got %d", resp.StatusCode)
 		}
-		var payload map[string]string
+		var payload map[string]any
 		if err := json.Unmarshal([]byte(body), &payload); err != nil {
 			t.Fatalf("health response is not JSON: %v", err)
 		}
