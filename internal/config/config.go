@@ -51,14 +51,14 @@ type Config struct {
 // Load reads configuration from the environment, applying safe local defaults.
 func Load() (Config, error) {
 	cfg := Config{
-		Environment:       env("APP_ENV", "development"),
+		Environment:       environment(),
 		Port:              env("PORT", "8080"),
 		SiteURL:           strings.TrimRight(siteURL(), "/"),
 		TemplatesDir:      env("TEMPLATES_DIR", "templates"),
 		StaticDir:         env("STATIC_DIR", "static"),
-		BookingsFile:      env("BOOKINGS_FILE", "data/bookings.jsonl"),
-		SecureCookies:     envBool("COOKIE_SECURE", env("APP_ENV", "development") == "production"),
-		TrustProxy:        envBool("TRUST_PROXY", false),
+		BookingsFile:      bookingsFilePath(),
+		SecureCookies:     envBool("COOKIE_SECURE", environment() == "production"),
+		TrustProxy:        envBool("TRUST_PROXY", os.Getenv("VERCEL") != ""),
 		BookingRateCount:  envInt("BOOKING_RATE_COUNT", 10),
 		BookingRateWindow: envDuration("BOOKING_RATE_WINDOW", 15*time.Minute),
 		PhoneDisplay:      env("PHONE_DISPLAY", "+250 788 474 424"),
@@ -130,13 +130,33 @@ func (c Config) IsProduction() bool {
 	return c.Environment == "production"
 }
 
+// environment decides the runtime environment. Serverless platforms count as
+// production unless APP_ENV explicitly says otherwise.
+func environment() string {
+	if value := strings.TrimSpace(os.Getenv("APP_ENV")); value != "" {
+		return value
+	}
+	if os.Getenv("VERCEL") != "" || os.Getenv("RENDER") != "" ||
+		os.Getenv("RAILWAY_ENVIRONMENT") != "" || os.Getenv("KOYEB") != "" {
+		return "production"
+	}
+	return "development"
+}
+
 // siteURL resolves the public origin. Hosting platforms inject a public
 // hostname at runtime; use it so deploys work without setting SITE_URL.
 func siteURL() string {
 	if value := strings.TrimSpace(os.Getenv("SITE_URL")); value != "" {
 		return value
 	}
-	for _, key := range []string{"RENDER_EXTERNAL_URL", "RAILWAY_PUBLIC_DOMAIN", "KOYEB_PUBLIC_DOMAIN", "FLY_APP_NAME"} {
+	for _, key := range []string{
+		"RENDER_EXTERNAL_URL",
+		"RAILWAY_PUBLIC_DOMAIN",
+		"KOYEB_PUBLIC_DOMAIN",
+		"VERCEL_PROJECT_PRODUCTION_URL",
+		"VERCEL_URL",
+		"FLY_APP_NAME",
+	} {
 		value := strings.TrimSpace(os.Getenv(key))
 		if value == "" {
 			continue
@@ -150,6 +170,18 @@ func siteURL() string {
 		return "https://" + value
 	}
 	return "http://localhost:8080"
+}
+
+// bookingsFilePath keeps the append-only booking log writable on serverless
+// platforms, where only /tmp accepts writes.
+func bookingsFilePath() string {
+	if value := strings.TrimSpace(os.Getenv("BOOKINGS_FILE")); value != "" {
+		return value
+	}
+	if os.Getenv("VERCEL") != "" {
+		return "/tmp/bookings.jsonl"
+	}
+	return "data/bookings.jsonl"
 }
 
 func env(key, fallback string) string {
