@@ -1,0 +1,27 @@
+{{define "landing-cta"}}
+<section class="relative isolate overflow-hidden bg-navy text-white" aria-labelledby="cta-title">
+  <picture class="absolute inset-0 -z-20">
+    <source type="image/avif" srcset="/static/img/cta-rwanda.avif">
+    <source type="image/webp" srcset="/static/img/cta-rwanda.webp">
+    <img src="/static/img/cta-rwanda.webp" alt="Sunrise over the forested hills of Nyungwe National Park" width="2200" height="1100" loading="lazy" decoding="async" class="h-full w-full object-cover object-center">
+  </picture>
+  <div class="cta-overlay absolute inset-0 -z-10" aria-hidden="true"></div>
+
+  <div class="container-shell relative flex min-h-[480px] flex-col items-center justify-center py-16 text-center sm:py-20">
+    <p class="eyebrow eyebrow--center justify-center text-gold-light" data-reveal>Your next journey</p>
+    <h2 id="cta-title" class="section-title section-title--light mt-5 max-w-3xl" data-reveal>Ready when<br><span class="italic text-gold">you are.</span></h2>
+    <p class="mt-6 max-w-xl text-[15px] leading-7 text-white/65" data-reveal>Send your route and travel details. Our team will confirm availability and a clear price directly with you.</p>
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row" data-reveal>
+      <a href="/#booking" class="btn-primary">Request a booking <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span></a>
+      <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline-light">
+        <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+        Chat on WhatsApp
+      </a>
+    </div>
+    <p class="mt-8 inline-flex items-center gap-2 border-t border-white/15 px-2 pt-5 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/50" data-reveal>
+      <span class="live-dot live-dot--small" aria-hidden="true"></span>
+      Available 24 hours a day · 7 days a week
+    </p>
+  </div>
+</section>
+{{end}}

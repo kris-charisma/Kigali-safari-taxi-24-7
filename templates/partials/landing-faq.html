@@ -1,0 +1,66 @@
+{{define "landing-faq"}}
+<section id="faq" class="bg-white section-pad" aria-labelledby="faq-title">
+  <div class="container-shell">
+    <div class="grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-5" data-reveal>
+        <p class="eyebrow text-gold-dark">Good to know</p>
+        <h2 id="faq-title" class="section-title mt-4">Questions,<br><span class="italic text-navy/60">answered.</span></h2>
+        <p class="mt-6 max-w-md text-[15px] leading-7 text-ink/70">A few things travellers ask before booking. If your question isn’t here, our team is a call or message away.</p>
+
+        <div class="contact-card mt-9">
+          <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+            <div>
+              <p class="text-[9px] font-bold uppercase tracking-[0.2em] text-gold">Talk to a human</p>
+              <h3 class="mt-2 font-display text-[24px] leading-tight text-white">We’re here, around the clock.</h3>
+            </div>
+            <span class="live-dot mt-2 shrink-0" aria-hidden="true"></span>
+          </div>
+          <div class="mt-5 space-y-4 text-sm">
+            <a href="tel:{{.Business.PhoneHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-phone"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Call</span>{{.Business.PhoneDisplay}}</span>
+            </a>
+            <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="contact-link">
+              <span class="contact-icon">{{template "icon-whatsapp"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">WhatsApp</span>Chat with our team</span>
+            </a>
+            <a href="{{.Business.EmailHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-mail"}}</span>
+              <span class="break-all"><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Email</span>{{.Business.Email}}</span>
+            </a>
+            <div class="flex items-start gap-3 text-white/60">
+              <span class="contact-icon">{{template "icon-clock"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Hours</span>{{.Business.Hours}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7" data-reveal>
+        <div class="faq-list">
+          {{range $index, $faq := .FAQs}}
+          <details class="faq-item" {{if eq $index 0}}open{{end}}>
+            <summary class="faq-summary">
+              <span class="faq-number">{{printf "%02d" (add $index 1)}}</span>
+              <span class="faq-question">{{$faq.Question}}</span>
+              <span class="faq-plus" aria-hidden="true">{{template "icon-plus"}}</span>
+            </summary>
+            <div class="faq-answer"><p>{{$faq.Answer}}</p></div>
+          </details>
+          {{end}}
+        </div>
+        <div class="mt-8 border border-line bg-ivory px-5 py-5 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div>
+            <p class="font-display text-[20px] text-navy">Ready to send your details?</p>
+            <p class="mt-1 text-sm text-ink/60">Share your route and we’ll confirm the rest.</p>
+          </div>
+          <a href="/#booking" class="btn-dark mt-4 shrink-0 sm:mt-0">
+            Request a booking
+            <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}

@@ -1,0 +1,283 @@
+{{define "content"}}
+<!-- Hero -->
+<section class="hero relative isolate overflow-hidden bg-navy text-white" aria-labelledby="page-title">
+  <picture class="absolute inset-0 -z-20">
+    <source type="image/avif" srcset="/static/img/service-safari.avif">
+    <source type="image/webp" srcset="/static/img/service-safari.webp">
+    <img src="/static/img/service-safari.webp" alt="A giraffe standing in the savannah of Akagera National Park" width="1200" height="900" class="h-full w-full object-cover object-center" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-overlay absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="hero-grain absolute inset-0 -z-10 opacity-[0.04]" aria-hidden="true"></div>
+
+  <div class="container-shell relative flex min-h-[640px] flex-col justify-center pb-20 pt-12 sm:pt-16 lg:min-h-[700px] lg:pb-24 lg:pt-20">
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">
+        <li><a href="/" class="transition-colors hover:text-gold-light">Home</a></li>
+        <li aria-hidden="true" class="text-gold">/</li>
+        <li aria-current="page" class="text-gold-light">Safari Transfers</li>
+      </ol>
+    </nav>
+
+    <div class="max-w-[860px]">
+      <p class="hero-kicker flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light sm:text-[11px]">
+        <span class="inline-block h-px w-9 bg-gold" aria-hidden="true"></span>
+        Rwanda · Safari Transportation
+      </p>
+      <h1 id="page-title" class="mt-6 font-display text-[clamp(2.9rem,6.6vw,5.6rem)] leading-[0.95] tracking-[-0.025em] text-white">
+        Safari Transfers in Rwanda.
+        <span class="mt-1 block italic text-gold">The journey is part of the adventure.</span>
+      </h1>
+      <p class="mt-7 max-w-[640px] text-[15px] leading-7 text-white/75 sm:text-[17px] sm:leading-8">
+        Private road transportation from Kigali to Rwanda’s national parks and lakes — Akagera, Volcanoes, Nyungwe, Lake Kivu and Musanze — with a professional local driver, available 24/7.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="/#booking" class="btn-primary">
+          Request a safari transfer
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+        </a>
+        <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline-light">
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+          WhatsApp our team
+        </a>
+      </div>
+
+      <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[12px] text-white/80 sm:text-[13px]">
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Akagera, Volcanoes, Nyungwe &amp; Lake Kivu</li>
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Airport-to-park pickups</li>
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Multi-stop itineraries</li>
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Transportation only — permits arranged separately</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<section class="border-b border-line bg-white" aria-label="Safari transfer highlights">
+  <div class="container-shell">
+    <div class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-map"}}</span>
+        <div>
+          <h2 class="trust-title">National Parks</h2>
+          <p class="trust-copy">Akagera, Volcanoes, Nyungwe and more.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-map-pin"}}</span>
+        <div>
+          <h2 class="trust-title">Airport Pickups</h2>
+          <p class="trust-copy">Direct from KGL to your safari base.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-road"}}</span>
+        <div>
+          <h2 class="trust-title">Multi-Day Routes</h2>
+          <p class="trust-copy">Flexible stops along your itinerary.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-users"}}</span>
+        <div>
+          <h2 class="trust-title">Private Vehicle</h2>
+          <p class="trust-copy">Your group travels together, at your pace.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Safari guide -->
+<section class="topography-bg relative overflow-hidden bg-ivory section-pad" aria-labelledby="guide-title">
+  <div class="container-shell relative">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7 xl:col-span-8" data-reveal>
+        <p class="eyebrow text-gold-dark">Rwanda safari transfers</p>
+        <h2 id="guide-title" class="section-title mt-4">Rwanda by road,<br><span class="italic text-navy/60">at your own pace.</span></h2>
+
+        <div class="legal-card mt-9">
+          <div class="prose-legal">
+            <section>
+              <h2>Private road transport to Rwanda’s national parks</h2>
+              <p>Rwanda is made for road travel: terraced hills, lakes, rainforest and savannah roll past the window as you move between destinations. Our safari transfers give you a private vehicle and a professional local driver for the journey, so you can focus on the scenery instead of timetables.</p>
+              <p>We collect you from Kigali, Kigali International Airport or another agreed point and drive you to your lodge, park gate or next stop. Tell us your route and dates and we will confirm availability, the vehicle and a clear price with you before you travel.</p>
+            </section>
+
+            <section>
+              <h2>National parks and destinations we drive to</h2>
+              <p>From the savannah of the east to the rainforest of the south-west, we cover Rwanda’s best-known destinations by road:</p>
+              <ul>
+                <li><strong>Akagera National Park</strong> — savannah, wetlands and lakes along Rwanda’s eastern edge</li>
+                <li><strong>Volcanoes National Park and Musanze</strong> — the Virunga volcano highlands in the north</li>
+                <li><strong>Lake Kivu</strong> — quiet shores and lakeside towns such as Rubavu and Karongi in the west</li>
+                <li><strong>Nyungwe National Park</strong> — ancient rainforest and mountain scenery in the south-west</li>
+                <li><strong>Other destinations</strong> — tell us where you want to go and we will plan the drive with you</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>Transportation only — your itinerary stays yours</h2>
+              <p>We are a transportation service, not a tour operator. We do not sell park permits, guided tours, meals or accommodation; those are arranged separately. What we do is get you there comfortably and on time, coordinating pickups and drop-offs around the plans you have made.</p>
+              <p>If you need to be at a park gate early or move between lodges, share the timing and we will plan the drive with you. For a straightforward Kigali transfer, see our <a href="/airport-transfers-kigali">airport transfers</a>.</p>
+            </section>
+
+            <section>
+              <h2>Airport pickups and multi-day routes</h2>
+              <p>Arriving on an early or late flight? We can meet you at Kigali International Airport and continue directly to your safari destination — include your flight number and arrival time in the request. For multi-day itineraries, list every stop and date in the additional details field.</p>
+              <p>The form is a request, not a confirmed booking: our team will reply by phone, WhatsApp or email to confirm availability and pricing. Call or message us on <a href="tel:{{.Business.PhoneHref}}">{{.Business.PhoneDisplay}}</a> if you would like to talk through your route first.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5 xl:col-span-4" aria-labelledby="request-title">
+        <div class="contact-card">
+          <p class="eyebrow text-gold-light">Safari transport desk</p>
+          <h2 id="request-title" class="mt-4 font-display text-[30px] leading-[1.1] text-white">Plan your <span class="italic text-gold">safari transfer.</span></h2>
+          <p class="mt-4 text-sm leading-7 text-white/60">Share your route and dates, and our team will confirm availability, the vehicle and a clear quote.</p>
+          <ul class="mt-6 space-y-3 text-sm text-white/70">
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Parks and stops</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Travel dates</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Arrival flight, if any</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Passengers and luggage</li>
+          </ul>
+          <div class="mt-7 flex flex-col gap-3">
+            <a href="/#booking" class="btn-primary w-full">
+              Request a safari transfer
+              <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+            </a>
+            <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline-light w-full">
+              <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+              Chat on WhatsApp
+            </a>
+          </div>
+          <div class="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">
+            <a href="tel:{{.Business.PhoneHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-phone"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Call</span>{{.Business.PhoneDisplay}}</span>
+            </a>
+            <a href="{{.Business.EmailHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-mail"}}</span>
+              <span class="break-all"><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Email</span>{{.Business.Email}}</span>
+            </a>
+          </div>
+        </div>
+        <div class="mt-6 border border-line bg-white p-6">
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-dark">Good to know</p>
+          <p class="mt-3 text-sm leading-7 text-ink/70">Park permits, guided tours and lodging are arranged separately. We handle the road journey and time it around your itinerary.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Safari destinations -->
+<section class="bg-white section-pad" aria-labelledby="destinations-title">
+  <div class="container-shell">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-gold-dark">Destinations</p>
+        <h2 id="destinations-title" class="section-title mt-4">Where the road<br><span class="italic text-navy/60">can take you.</span></h2>
+      </div>
+      <div class="lg:col-span-5 lg:pb-2">
+        <p class="max-w-md text-[15px] leading-7 text-ink/70">Four of Rwanda’s best-loved regions, each reachable by private road transfer from Kigali or Kigali International Airport.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4" data-reveal>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Akagera National Park</h3>
+            <span class="service-number">01</span>
+          </div>
+          <p>Savannah, wetlands and lakes along Rwanda’s eastern edge — a private drive from Kigali into the wild.</p>
+          <a href="/#booking" class="service-link">Plan this transfer <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Volcanoes National Park</h3>
+            <span class="service-number">02</span>
+          </div>
+          <p>The Virunga volcano highlands and the lively base town of Musanze in northern Rwanda.</p>
+          <a href="/#booking" class="service-link">Plan this transfer <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Lake Kivu</h3>
+            <span class="service-number">03</span>
+          </div>
+          <p>Quiet shores and wide blue water, with lakeside stops such as Rubavu and Karongi in western Rwanda.</p>
+          <a href="/#booking" class="service-link">Plan this transfer <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Nyungwe National Park</h3>
+            <span class="service-number">04</span>
+          </div>
+          <p>Ancient rainforest, canopy trails and mountain air in the south-west of Rwanda.</p>
+          <a href="/#booking" class="service-link">Plan this transfer <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Related journeys -->
+<section class="bg-ivory section-pad" aria-labelledby="related-title">
+  <div class="container-shell">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div>
+        <p class="eyebrow text-gold-dark">More ways to travel</p>
+        <h2 id="related-title" class="section-title mt-4">Explore other<br><span class="italic text-navy/60">journeys.</span></h2>
+      </div>
+      <a href="/#services" class="link-arrow">See all services <span>{{template "icon-arrow-right"}}</span></a>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-3" data-reveal>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Airport Transfers Kigali</h3>
+            <span class="service-number">01</span>
+          </div>
+          <p>Private pickups and drop-offs at Kigali International Airport, available around the clock and timed around your flight.</p>
+          <a href="/airport-transfers-kigali" class="service-link">Explore airport transfers <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Private Taxi Kigali</h3>
+            <span class="service-number">02</span>
+          </div>
+          <p>A private driver and vehicle for city rides, business meetings, full-day hire and intercity trips across Rwanda.</p>
+          <a href="/private-taxi-kigali" class="service-link">Explore private taxi <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Kigali City Tours</h3>
+            <span class="service-number">03</span>
+          </div>
+          <p>See Kigali’s markets, memorials, museums, viewpoints and neighbourhoods with a private driver at your own pace.</p>
+          <a href="/kigali-city-tours" class="service-link">Explore city tours <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{{template "landing-faq" .}}
+{{template "landing-cta" .}}
+{{end}}

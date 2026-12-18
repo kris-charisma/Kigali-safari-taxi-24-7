@@ -478,6 +478,11 @@
   mix-blend-mode: soft-light;
 }
 
+.cta-overlay {
+  background:
+    linear-gradient(180deg, rgba(7, 16, 27, 0.8) 0%, rgba(7, 16, 27, 0.62) 45%, rgba(7, 16, 27, 0.86) 100%);
+}
+
 .hero-kicker {
   text-shadow: 0 1px 18px rgba(0, 0, 0, 0.3);
 }

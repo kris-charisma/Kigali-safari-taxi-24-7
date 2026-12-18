@@ -2,6 +2,7 @@ package tests
 
 import (
 	"encoding/json"
+	"html"
 	"io"
 	"log/slog"
 	"net/http"
@@ -246,6 +247,17 @@ func TestPublicPagesAndSEOEndpoints(t *testing.T) {
 		if _, ok := ld["@graph"].([]any); !ok {
 			t.Errorf("JSON-LD @graph is missing or not an array")
 		}
+
+		for _, landingPath := range []string{
+			"/airport-transfers-kigali",
+			"/private-taxi-kigali",
+			"/safari-transfers-rwanda",
+			"/kigali-city-tours",
+		} {
+			if !strings.Contains(body, `href="`+landingPath+`"`) {
+				t.Errorf("homepage is missing an internal link to %s", landingPath)
+			}
+		}
 	})
 
 	t.Run("sitemap", func(t *testing.T) {
@@ -256,7 +268,14 @@ func TestPublicPagesAndSEOEndpoints(t *testing.T) {
 		if got := resp.Header.Get("Content-Type"); !strings.Contains(got, "xml") {
 			t.Fatalf("unexpected content type %q", got)
 		}
-		for _, expected := range []string{"<urlset", "http://example.test/"} {
+		for _, expected := range []string{
+			"<urlset",
+			"http://example.test/",
+			"http://example.test/airport-transfers-kigali",
+			"http://example.test/private-taxi-kigali",
+			"http://example.test/safari-transfers-rwanda",
+			"http://example.test/kigali-city-tours",
+		} {
 			if !strings.Contains(body, expected) {
 				t.Errorf("sitemap is missing %q", expected)
 			}
@@ -336,6 +355,194 @@ func TestPublicPagesAndSEOEndpoints(t *testing.T) {
 			t.Error("404 page should not be indexable")
 		}
 	})
+}
+
+func TestServiceLandingPages(t *testing.T) {
+	app := newTestApp(t)
+
+	pages := []struct {
+		path        string
+		wantTitle   string
+		wantH1      string
+		serviceType string
+		related     []string
+	}{
+		{
+			path:        "/airport-transfers-kigali",
+			wantTitle:   "Airport Transfers Kigali 24/7 | Kigali Safari Taxi",
+			wantH1:      "Airport Transfers in Kigali.",
+			serviceType: "Airport Transfer",
+			related:     []string{"/private-taxi-kigali", "/safari-transfers-rwanda", "/kigali-city-tours"},
+		},
+		{
+			path:        "/private-taxi-kigali",
+			wantTitle:   "Private Taxi Kigali & Private Driver | Kigali Safari Taxi",
+			wantH1:      "Private Taxi in Kigali.",
+			serviceType: "Private Taxi",
+			related:     []string{"/airport-transfers-kigali", "/safari-transfers-rwanda", "/kigali-city-tours"},
+		},
+		{
+			path:        "/safari-transfers-rwanda",
+			wantTitle:   "Safari Transfers Rwanda | Kigali Safari Taxi 24/7",
+			wantH1:      "Safari Transfers in Rwanda.",
+			serviceType: "Safari Transfer",
+			related:     []string{"/airport-transfers-kigali", "/private-taxi-kigali", "/kigali-city-tours"},
+		},
+		{
+			path:        "/kigali-city-tours",
+			wantTitle:   "Kigali City Tours & Private Driver | Kigali Safari Taxi",
+			wantH1:      "Kigali City Tours.",
+			serviceType: "City Tour",
+			related:     []string{"/airport-transfers-kigali", "/private-taxi-kigali", "/safari-transfers-rwanda"},
+		},
+	}
+
+	titlePattern := regexp.MustCompile(`<title>([^<]+)</title>`)
+	descPattern := regexp.MustCompile(`<meta name="description" content="([^"]+)">`)
+	ldPattern := regexp.MustCompile(`(?s)<script type="application/ld\+json"[^>]*>(.*?)</script>`)
+
+	seenTitles := make(map[string]string)
+	seenDescriptions := make(map[string]string)
+
+	for _, tc := range pages {
+		tc := tc
+		t.Run(strings.TrimPrefix(tc.path, "/"), func(t *testing.T) {
+			resp, body := app.get(t, tc.path)
+			if resp.StatusCode != http.StatusOK {
+				t.Fatalf("expected 200, got %d", resp.StatusCode)
+			}
+			if got := resp.Header.Get("Content-Type"); !strings.HasPrefix(got, "text/html") {
+				t.Fatalf("unexpected content type %q", got)
+			}
+			if !strings.Contains(resp.Header.Get("Content-Security-Policy"), "frame-ancestors 'none'") {
+				t.Errorf("missing CSP on landing page")
+			}
+
+			titleMatch := titlePattern.FindStringSubmatch(body)
+			if len(titleMatch) != 2 {
+				t.Fatal("landing page has no <title>")
+			}
+			title := html.UnescapeString(titleMatch[1])
+			if title != tc.wantTitle {
+				t.Errorf("title = %q, want %q", title, tc.wantTitle)
+			}
+			if other, dup := seenTitles[title]; dup {
+				t.Errorf("title %q is shared with %s", title, other)
+			}
+			seenTitles[title] = tc.path
+
+			descMatch := descPattern.FindStringSubmatch(body)
+			if len(descMatch) != 2 {
+				t.Fatal("landing page has no meta description")
+			}
+			description := html.UnescapeString(descMatch[1])
+			if len(description) < 80 || len(description) > 170 {
+				t.Errorf("meta description length %d is outside the expected range: %q", len(description), description)
+			}
+			if other, dup := seenDescriptions[description]; dup {
+				t.Errorf("meta description for %s duplicates %s", tc.path, other)
+			}
+			seenDescriptions[description] = tc.path
+
+			if got := strings.Count(body, "<h1"); got != 1 {
+				t.Errorf("expected exactly one <h1>, found %d", got)
+			}
+			if !strings.Contains(body, tc.wantH1) {
+				t.Errorf("landing page is missing its headline %q", tc.wantH1)
+			}
+			if !strings.Contains(body, `<link rel="canonical" href="http://example.test`+tc.path+`">`) {
+				t.Errorf("landing page canonical does not point to %s", tc.path)
+			}
+			if !strings.Contains(body, `name="robots" content="index, follow`) {
+				t.Error("landing page should be indexable")
+			}
+			if strings.Contains(body, "noindex") {
+				t.Error("landing page must not contain noindex")
+			}
+			if !strings.Contains(body, `href="/#booking"`) {
+				t.Error("landing page is missing its booking call to action")
+			}
+			for _, related := range tc.related {
+				if !strings.Contains(body, `href="`+related+`"`) {
+					t.Errorf("landing page is missing internal link to %s", related)
+				}
+			}
+
+			ldBlock := ldPattern.FindStringSubmatch(body)
+			if ldBlock == nil {
+				t.Fatal("landing page is missing the JSON-LD script block")
+			}
+			var ld map[string]any
+			if err := json.Unmarshal([]byte(ldBlock[1]), &ld); err != nil {
+				t.Fatalf("JSON-LD is not a valid top-level JSON object: %v", err)
+			}
+			if ld["@context"] != "https://schema.org" {
+				t.Errorf("unexpected JSON-LD @context: %v", ld["@context"])
+			}
+			graph, ok := ld["@graph"].([]any)
+			if !ok {
+				t.Fatal("JSON-LD @graph is missing or not an array")
+			}
+			nodes := make(map[string]map[string]any)
+			for _, raw := range graph {
+				node, ok := raw.(map[string]any)
+				if !ok {
+					t.Fatalf("JSON-LD graph entry is not an object: %T", raw)
+				}
+				if nodeType, ok := node["@type"].(string); ok {
+					nodes[nodeType] = node
+				}
+			}
+			for _, required := range []string{"LocalBusiness", "Service", "BreadcrumbList", "FAQPage"} {
+				if _, ok := nodes[required]; !ok {
+					t.Errorf("JSON-LD graph is missing %s", required)
+				}
+			}
+
+			service := nodes["Service"]
+			wantURL := "http://example.test" + tc.path
+			if service["url"] != wantURL {
+				t.Errorf("Service url = %v, want %s", service["url"], wantURL)
+			}
+			if service["serviceType"] != tc.serviceType {
+				t.Errorf("Service serviceType = %v, want %s", service["serviceType"], tc.serviceType)
+			}
+			provider, _ := service["provider"].(map[string]any)
+			if provider == nil || provider["@id"] != "http://example.test/#business" {
+				t.Errorf("Service provider is not linked to the business node: %v", service["provider"])
+			}
+
+			faq := nodes["FAQPage"]
+			questions, _ := faq["mainEntity"].([]any)
+			if len(questions) < 5 {
+				t.Errorf("FAQPage should carry at least 5 questions, got %d", len(questions))
+			}
+			if got := strings.Count(body, `class="faq-item"`); got != len(questions) {
+				t.Errorf("visible FAQ count %d does not match FAQPage schema count %d", got, len(questions))
+			}
+			for _, raw := range questions {
+				question, ok := raw.(map[string]any)
+				if !ok {
+					t.Fatalf("FAQ entry is not an object: %T", raw)
+				}
+				name, _ := question["name"].(string)
+				answer, _ := question["acceptedAnswer"].(map[string]any)
+				text, _ := answer["text"].(string)
+				if name == "" || text == "" {
+					t.Errorf("FAQ entry is missing a question or answer: %v", question)
+				}
+			}
+
+			breadcrumb := nodes["BreadcrumbList"]
+			items, _ := breadcrumb["itemListElement"].([]any)
+			if len(items) != 2 {
+				t.Errorf("BreadcrumbList should have 2 items, got %d", len(items))
+			}
+			if !strings.Contains(body, `class="faq-item"`) {
+				t.Error("landing page does not render its FAQ section")
+			}
+		})
+	}
 }
 
 func TestBookingSuccessHTMXAndReplayProtection(t *testing.T) {

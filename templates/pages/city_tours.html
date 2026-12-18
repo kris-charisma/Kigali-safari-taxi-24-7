@@ -1,0 +1,273 @@
+{{define "content"}}
+<!-- Hero -->
+<section class="hero relative isolate overflow-hidden bg-navy text-white" aria-labelledby="page-title">
+  <picture class="absolute inset-0 -z-20">
+    <source type="image/avif" srcset="/static/img/service-city-tour.avif">
+    <source type="image/webp" srcset="/static/img/service-city-tour.webp">
+    <img src="/static/img/service-city-tour.webp" alt="Kigali skyline glowing at sunset" width="1200" height="900" class="h-full w-full object-cover object-center" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-overlay absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="hero-grain absolute inset-0 -z-10 opacity-[0.04]" aria-hidden="true"></div>
+
+  <div class="container-shell relative flex min-h-[640px] flex-col justify-center pb-20 pt-12 sm:pt-16 lg:min-h-[700px] lg:pb-24 lg:pt-20">
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">
+        <li><a href="/" class="transition-colors hover:text-gold-light">Home</a></li>
+        <li aria-hidden="true" class="text-gold">/</li>
+        <li aria-current="page" class="text-gold-light">Kigali City Tours</li>
+      </ol>
+    </nav>
+
+    <div class="max-w-[860px]">
+      <p class="hero-kicker flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light sm:text-[11px]">
+        <span class="inline-block h-px w-9 bg-gold" aria-hidden="true"></span>
+        Kigali · City Tours
+      </p>
+      <h1 id="page-title" class="mt-6 font-display text-[clamp(2.9rem,6.6vw,5.6rem)] leading-[0.95] tracking-[-0.025em] text-white">
+        Kigali City Tours.
+        <span class="mt-1 block italic text-gold">See the city at your own pace.</span>
+      </h1>
+      <p class="mt-7 max-w-[640px] text-[15px] leading-7 text-white/75 sm:text-[17px] sm:leading-8">
+        Explore Kigali with a private driver and vehicle — from hilltop views and local markets to memorials, museums and food — on an itinerary built around your interests and schedule.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="/#booking" class="btn-primary">
+          Request a city tour
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+        </a>
+        <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline-light">
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+          WhatsApp our team
+        </a>
+      </div>
+
+      <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[12px] text-white/80 sm:text-[13px]">
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Half-day &amp; full-day tours</li>
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Private driver for your group</li>
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Flexible stops &amp; timing</li>
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Pickup from hotels or the airport</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<section class="border-b border-line bg-white" aria-label="Kigali city tour highlights">
+  <div class="container-shell">
+    <div class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-car"}}</span>
+        <div>
+          <h2 class="trust-title">Private Driver</h2>
+          <p class="trust-copy">Your own vehicle and local driver.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-road"}}</span>
+        <div>
+          <h2 class="trust-title">Flexible Itinerary</h2>
+          <p class="trust-copy">Choose your stops and your pace.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-map-pin"}}</span>
+        <div>
+          <h2 class="trust-title">Hotel Pickups</h2>
+          <p class="trust-copy">Collected from your door or the airport.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-clock"}}</span>
+        <div>
+          <h2 class="trust-title">24/7 Enquiries</h2>
+          <p class="trust-copy">Plan your tour any time of day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- City tour guide -->
+<section class="topography-bg relative overflow-hidden bg-ivory section-pad" aria-labelledby="guide-title">
+  <div class="container-shell relative">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7 xl:col-span-8" data-reveal>
+        <p class="eyebrow text-gold-dark">Kigali city tours</p>
+        <h2 id="guide-title" class="section-title mt-4">A city of hills,<br><span class="italic text-navy/60">stories and flavour.</span></h2>
+
+        <div class="legal-card mt-9">
+          <div class="prose-legal">
+            <section>
+              <h2>See Kigali at your own pace</h2>
+              <p>Kigali is a city best discovered slowly: green hills frame the skyline, neighbourhoods each have their own character, and there is always a viewpoint, market or café worth stopping for. Our private city tours pair you with a local driver and a comfortable vehicle, so you can move between the places that interest you without worrying about taxis or directions.</p>
+              <p>Tell us how long you have and what you would like to see. We will help you shape a route, confirm the timing and give you a clear price before the day.</p>
+            </section>
+
+            <section>
+              <h2>Places to include in your Kigali itinerary</h2>
+              <p>Build your tour around the things that interest you. Popular stops and experiences include:</p>
+              <ul>
+                <li><strong>Kigali Genocide Memorial</strong> — a place for reflection and understanding</li>
+                <li><strong>Kimironko Market</strong> — a busy market for fresh produce, fabrics and crafts</li>
+                <li><strong>Nyamirambo</strong> — a lively neighbourhood known for its streets, food and culture</li>
+                <li><strong>Mount Kigali viewpoints</strong> — wide views across the city and its hills</li>
+                <li><strong>Museums and cultural centres</strong> — history, art and local creativity around the city</li>
+                <li><strong>Cafés, restaurants and craft shops</strong> — a taste of daily life in Kigali</li>
+              </ul>
+              <p>Entrance fees, guided site tours, meals and refreshments are paid separately. Opening hours and visitor guidelines apply at each site, and our driver will agree drop-off and pickup times with you during the day.</p>
+            </section>
+
+            <section>
+              <h2>Half-day, full-day or made to measure</h2>
+              <p>Short on time? A half-day tour lets you cover a handful of highlights at an easy pace. A full day gives you space for memorials, markets, viewpoints and a relaxed lunch. We can also arrange simple point-to-point transport between specific sights, or combine your city tour with an <a href="/airport-transfers-kigali">airport pickup or drop-off</a>.</p>
+            </section>
+
+            <section>
+              <h2>Transportation with local knowledge</h2>
+              <p>We are a private transportation service. Our drivers know Kigali’s roads and neighbourhoods and will get you between stops comfortably, but they do not replace certified guides at museums or memorial sites. If you want to spend longer somewhere, simply agree a pickup time with your driver.</p>
+              <p>To book, send a request with your preferred date, start time, pickup point, group size and the places you want to visit. The form is a request, not a confirmed booking: our team will reply to confirm availability, itinerary and pricing. Call or message us on <a href="tel:{{.Business.PhoneHref}}">{{.Business.PhoneDisplay}}</a> to plan your day.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5 xl:col-span-4" aria-labelledby="request-title">
+        <div class="contact-card">
+          <p class="eyebrow text-gold-light">City tour desk</p>
+          <h2 id="request-title" class="mt-4 font-display text-[30px] leading-[1.1] text-white">Plan your <span class="italic text-gold">Kigali day.</span></h2>
+          <p class="mt-4 text-sm leading-7 text-white/60">Tell us what you would like to see, and our team will shape a route and clear quote with you.</p>
+          <ul class="mt-6 space-y-3 text-sm text-white/70">
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Places you want to see</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Start time and duration</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Hotel or airport pickup</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Group size and luggage</li>
+          </ul>
+          <div class="mt-7 flex flex-col gap-3">
+            <a href="/#booking" class="btn-primary w-full">
+              Request a city tour
+              <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+            </a>
+            <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline-light w-full">
+              <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+              Chat on WhatsApp
+            </a>
+          </div>
+          <div class="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">
+            <a href="tel:{{.Business.PhoneHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-phone"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Call</span>{{.Business.PhoneDisplay}}</span>
+            </a>
+            <a href="{{.Business.EmailHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-mail"}}</span>
+              <span class="break-all"><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Email</span>{{.Business.Email}}</span>
+            </a>
+          </div>
+        </div>
+        <div class="mt-6 border border-line bg-white p-6">
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-dark">Good to know</p>
+          <p class="mt-3 text-sm leading-7 text-ink/70">Entrance fees, meals and guided site tours are arranged separately. We provide the private vehicle and driver for your day.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Ways to see Kigali -->
+<section class="bg-white section-pad" aria-labelledby="tours-title">
+  <div class="container-shell">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-gold-dark">Ways to see the city</p>
+        <h2 id="tours-title" class="section-title mt-4">Your day,<br><span class="italic text-navy/60">your itinerary.</span></h2>
+      </div>
+      <div class="lg:col-span-5 lg:pb-2">
+        <p class="max-w-md text-[15px] leading-7 text-ink/70">Whether you have a few hours between flights or a whole day to explore, choose the shape of your Kigali tour and we will handle the driving.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3" data-reveal>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Half-Day Highlights</h3>
+            <span class="service-number">01</span>
+          </div>
+          <p>A compact introduction to Kigali: viewpoints, a market and a memorial or museum stop, arranged around your schedule.</p>
+          <a href="/#booking" class="service-link">Plan a half-day tour <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Full-Day City Day</h3>
+            <span class="service-number">02</span>
+          </div>
+          <p>More time to explore at a relaxed pace, with stops for neighbourhoods, museums, crafts, cafés and lunch.</p>
+          <a href="/#booking" class="service-link">Plan a full-day tour <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Made to Measure</h3>
+            <span class="service-number">03</span>
+          </div>
+          <p>A custom itinerary built around your interests — photography, food, history, shopping or visiting friends and family.</p>
+          <a href="/#booking" class="service-link">Share your ideas <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Related journeys -->
+<section class="bg-ivory section-pad" aria-labelledby="related-title">
+  <div class="container-shell">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div>
+        <p class="eyebrow text-gold-dark">More ways to travel</p>
+        <h2 id="related-title" class="section-title mt-4">Explore other<br><span class="italic text-navy/60">journeys.</span></h2>
+      </div>
+      <a href="/#services" class="link-arrow">See all services <span>{{template "icon-arrow-right"}}</span></a>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-3" data-reveal>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Airport Transfers Kigali</h3>
+            <span class="service-number">01</span>
+          </div>
+          <p>Private pickups and drop-offs at Kigali International Airport, available around the clock and timed around your flight.</p>
+          <a href="/airport-transfers-kigali" class="service-link">Explore airport transfers <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Private Taxi Kigali</h3>
+            <span class="service-number">02</span>
+          </div>
+          <p>A private driver and vehicle for city rides, business meetings, full-day hire and intercity trips across Rwanda.</p>
+          <a href="/private-taxi-kigali" class="service-link">Explore private taxi <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Safari Transfers Rwanda</h3>
+            <span class="service-number">03</span>
+          </div>
+          <p>Private road transport to Akagera, Volcanoes, Nyungwe, Lake Kivu and Musanze for your Rwandan safari.</p>
+          <a href="/safari-transfers-rwanda" class="service-link">Explore safari transfers <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{{template "landing-faq" .}}
+{{template "landing-cta" .}}
+{{end}}

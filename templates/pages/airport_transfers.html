@@ -1,0 +1,278 @@
+{{define "content"}}
+<!-- Hero -->
+<section class="hero relative isolate overflow-hidden bg-navy text-white" aria-labelledby="page-title">
+  <picture class="absolute inset-0 -z-20">
+    <source type="image/avif" srcset="/static/img/service-airport.avif">
+    <source type="image/webp" srcset="/static/img/service-airport.webp">
+    <img src="/static/img/service-airport.webp" alt="Kigali International Airport terminal entrance" width="1200" height="900" class="h-full w-full object-cover object-center" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-overlay absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="hero-grain absolute inset-0 -z-10 opacity-[0.04]" aria-hidden="true"></div>
+
+  <div class="container-shell relative flex min-h-[640px] flex-col justify-center pb-20 pt-12 sm:pt-16 lg:min-h-[700px] lg:pb-24 lg:pt-20">
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/55">
+        <li><a href="/" class="transition-colors hover:text-gold-light">Home</a></li>
+        <li aria-hidden="true" class="text-gold">/</li>
+        <li aria-current="page" class="text-gold-light">Airport Transfers</li>
+      </ol>
+    </nav>
+
+    <div class="max-w-[860px]">
+      <p class="hero-kicker flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.28em] text-gold-light sm:text-[11px]">
+        <span class="inline-block h-px w-9 bg-gold" aria-hidden="true"></span>
+        Kigali · Kigali International Airport
+      </p>
+      <h1 id="page-title" class="mt-6 font-display text-[clamp(2.9rem,6.6vw,5.6rem)] leading-[0.95] tracking-[-0.025em] text-white">
+        Airport Transfers in Kigali.
+        <span class="mt-1 block italic text-gold">Arrive without the rush.</span>
+      </h1>
+      <p class="mt-7 max-w-[640px] text-[15px] leading-7 text-white/75 sm:text-[17px] sm:leading-8">
+        Private airport pickups and drop-offs at Kigali International Airport (KGL), with a professional local driver and direct transfers to your hotel, home or next destination in Rwanda.
+      </p>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a href="/#booking" class="btn-primary">
+          Request an airport transfer
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+        </a>
+        <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline-light">
+          <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+          WhatsApp our team
+        </a>
+      </div>
+
+      <ul class="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[12px] text-white/80 sm:text-[13px]">
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> 24/7 pickups &amp; departures</li>
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Flight details coordinated in advance</li>
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Kigali city &amp; nationwide transfers</li>
+        <li class="flex items-center gap-2.5"><span class="hero-check">{{template "icon-check"}}</span> Private vehicle for your group</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- Trust strip -->
+<section class="border-b border-line bg-white" aria-label="Airport transfer highlights">
+  <div class="container-shell">
+    <div class="grid divide-y divide-line sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-clock"}}</span>
+        <div>
+          <h2 class="trust-title">24/7 Airport Pickups</h2>
+          <p class="trust-copy">Early flights and late arrivals covered.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-calendar"}}</span>
+        <div>
+          <h2 class="trust-title">Flight Details</h2>
+          <p class="trust-copy">Share your flight number for smoother timing.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-car"}}</span>
+        <div>
+          <h2 class="trust-title">Private &amp; Direct</h2>
+          <p class="trust-copy">Your own vehicle — no sharing, no detours.</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">{{template "icon-map-pin"}}</span>
+        <div>
+          <h2 class="trust-title">Nationwide</h2>
+          <p class="trust-copy">Kigali, national parks and beyond.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Airport transfer guide -->
+<section class="topography-bg relative overflow-hidden bg-ivory section-pad" aria-labelledby="guide-title">
+  <div class="container-shell relative">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7 xl:col-span-8" data-reveal>
+        <p class="eyebrow text-gold-dark">Kigali airport transfers</p>
+        <h2 id="guide-title" class="section-title mt-4">From the runway<br><span class="italic text-navy/60">to your door.</span></h2>
+
+        <div class="legal-card mt-9">
+          <div class="prose-legal">
+            <section>
+              <h2>Private transfers to and from Kigali International Airport</h2>
+              <p>Arriving in a new city is easier when your transfer is already planned. We provide private airport pickups and drop-offs at Kigali International Airport (KGL) with a professional local driver, so you can step out of arrivals and head straight to your hotel, home, meeting or next destination in Rwanda.</p>
+              <p>Every airport transfer is private — the vehicle is yours for the journey. Tell us where you are staying and we will confirm the pickup point, timing and a clear price with you before you travel.</p>
+            </section>
+
+            <section>
+              <h2>Arrivals, departures and early-morning flights</h2>
+              <p>Our team is available 24 hours a day, seven days a week, including weekends and public holidays. Send your request with your flight number and scheduled arrival or departure time so we can coordinate the details with you.</p>
+              <ul>
+                <li>Arrival pickups at Kigali International Airport (KGL)</li>
+                <li>Departure drop-offs timed around your flight</li>
+                <li>Transfers between the airport and Kigali city hotels or homes</li>
+                <li>Onward road transfers to Musanze, Akagera, Lake Kivu, Nyungwe and beyond</li>
+                <li>Late-night, early-morning and weekend journeys</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2>What to include in your transfer request</h2>
+              <p>Details make the difference, especially after a long flight. When you send your request, include:</p>
+              <ul>
+                <li>Arrival or departure date and time</li>
+                <li>Your flight number</li>
+                <li>Pickup point and final destination</li>
+                <li>Number of passengers and any large luggage</li>
+                <li>Any special needs, such as extra space or child seating</li>
+              </ul>
+              <p>Submitting the booking form creates a request, not a confirmed booking. Our team will contact you by phone, WhatsApp or email to confirm availability and pricing. If you need to adjust the plan, you can also call or message us directly on <a href="tel:{{.Business.PhoneHref}}">{{.Business.PhoneDisplay}}</a>.</p>
+            </section>
+
+            <section>
+              <h2>Departing Kigali? We will get you there.</h2>
+              <p>If you are flying out of Kigali, tell us your flight time and where you are staying. Our team will confirm a pickup time with you that allows for the drive to Kigali International Airport. If you are travelling with a group or plenty of luggage, mention it in the notes so we can match the right vehicle to your journey.</p>
+            </section>
+          </div>
+        </div>
+      </div>
+
+      <aside class="lg:col-span-5 xl:col-span-4" aria-labelledby="request-title">
+        <div class="contact-card">
+          <p class="eyebrow text-gold-light">Airport transfer desk</p>
+          <h2 id="request-title" class="mt-4 font-display text-[30px] leading-[1.1] text-white">Let’s plan your <span class="italic text-gold">pickup.</span></h2>
+          <p class="mt-4 text-sm leading-7 text-white/60">Tell us your flight and destination, and our team will confirm availability and a clear quote.</p>
+          <ul class="mt-6 space-y-3 text-sm text-white/70">
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Arrival or departure date and time</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Flight number</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Pickup and destination</li>
+            <li class="flex items-start gap-3"><span class="mt-1 inline-flex h-4 w-4 shrink-0 text-gold [&>svg]:h-full [&>svg]:w-full">{{template "icon-check"}}</span> Passengers and luggage</li>
+          </ul>
+          <div class="mt-7 flex flex-col gap-3">
+            <a href="/#booking" class="btn-primary w-full">
+              Request a transfer
+              <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-arrow-right"}}</span>
+            </a>
+            <a href="{{.Business.WhatsAppURL}}" target="_blank" rel="noopener noreferrer" class="btn-outline-light w-full">
+              <span class="inline-flex h-4 w-4 [&>svg]:h-full [&>svg]:w-full">{{template "icon-whatsapp"}}</span>
+              Chat on WhatsApp
+            </a>
+          </div>
+          <div class="mt-6 space-y-3 border-t border-white/10 pt-5 text-sm">
+            <a href="tel:{{.Business.PhoneHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-phone"}}</span>
+              <span><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Call</span>{{.Business.PhoneDisplay}}</span>
+            </a>
+            <a href="{{.Business.EmailHref}}" class="contact-link">
+              <span class="contact-icon">{{template "icon-mail"}}</span>
+              <span class="break-all"><span class="block text-[9px] uppercase tracking-[0.16em] text-white/35">Email</span>{{.Business.Email}}</span>
+            </a>
+          </div>
+        </div>
+        <div class="mt-6 border border-line bg-white p-6">
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-gold-dark">Good to know</p>
+          <p class="mt-3 text-sm leading-7 text-ink/70">A booking request is not a confirmed ride. Our team confirms availability, the pickup point and your price before your journey begins.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- Airport routes -->
+<section class="bg-white section-pad" aria-labelledby="routes-title">
+  <div class="container-shell">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-end" data-reveal>
+      <div class="lg:col-span-7">
+        <p class="eyebrow text-gold-dark">Airport routes</p>
+        <h2 id="routes-title" class="section-title mt-4">Where we drive<br><span class="italic text-navy/60">from the airport.</span></h2>
+      </div>
+      <div class="lg:col-span-5 lg:pb-2">
+        <p class="max-w-md text-[15px] leading-7 text-ink/70">From a short hop to your Kigali hotel to a direct transfer to Rwanda’s national parks, every ride is private and arranged around your flight.</p>
+      </div>
+    </div>
+
+    <div class="mt-12 grid gap-5 md:grid-cols-3" data-reveal>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Kigali City Hotels &amp; Homes</h3>
+            <span class="service-number">01</span>
+          </div>
+          <p>Direct pickups and drop-offs between KGL and neighbourhoods across Kigali, including Nyarugenge, Kiyovu, Kimihurura, Remera and Kacyiru.</p>
+          <a href="/#booking" class="service-link">Request a city transfer <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Musanze &amp; Volcanoes</h3>
+            <span class="service-number">02</span>
+          </div>
+          <p>Private transfers from Kigali International Airport to Musanze and Volcanoes National Park, timed around your flight and onward plans.</p>
+          <a href="/safari-transfers-rwanda" class="service-link">Plan a northern transfer <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Parks, Lakes &amp; Beyond</h3>
+            <span class="service-number">03</span>
+          </div>
+          <p>Onward road transfers to Akagera National Park, Lake Kivu, Nyungwe and other destinations across Rwanda, arranged as one journey.</p>
+          <a href="/safari-transfers-rwanda" class="service-link">Explore safari transfers <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Related journeys -->
+<section class="bg-ivory section-pad" aria-labelledby="related-title">
+  <div class="container-shell">
+    <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
+      <div>
+        <p class="eyebrow text-gold-dark">More ways to travel</p>
+        <h2 id="related-title" class="section-title mt-4">Explore other<br><span class="italic text-navy/60">journeys.</span></h2>
+      </div>
+      <a href="/#services" class="link-arrow">See all services <span>{{template "icon-arrow-right"}}</span></a>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-3" data-reveal>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Private Taxi Kigali</h3>
+            <span class="service-number">01</span>
+          </div>
+          <p>A private driver and vehicle for city rides, business meetings, full-day hire and intercity trips across Rwanda.</p>
+          <a href="/private-taxi-kigali" class="service-link">Explore private taxi <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Safari Transfers Rwanda</h3>
+            <span class="service-number">02</span>
+          </div>
+          <p>Private road transport to Akagera, Volcanoes, Nyungwe, Lake Kivu and Musanze for your Rwandan safari.</p>
+          <a href="/safari-transfers-rwanda" class="service-link">Explore safari transfers <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+      <article class="service-card">
+        <div class="service-body">
+          <div class="flex items-start justify-between gap-4">
+            <h3 class="service-title">Kigali City Tours</h3>
+            <span class="service-number">03</span>
+          </div>
+          <p>See Kigali’s markets, memorials, museums, viewpoints and neighbourhoods with a private driver at your own pace.</p>
+          <a href="/kigali-city-tours" class="service-link">Explore city tours <span>{{template "icon-arrow-right"}}</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{{template "landing-faq" .}}
+{{template "landing-cta" .}}
+{{end}}

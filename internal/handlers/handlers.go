@@ -94,6 +94,12 @@ func (h *Handlers) Routes() http.Handler {
 	router.Use(middleware.ClientIP(h.cfg.TrustProxy))
 
 	router.Get("/", h.Home)
+	for _, landing := range landingPages {
+		landing := landing
+		router.Get("/"+landing.slug, func(w http.ResponseWriter, r *http.Request) {
+			h.renderLanding(w, r, landing)
+		})
+	}
 	router.Post("/booking", h.BookingPost)
 	router.Get("/robots.txt", h.Robots)
 	router.Get("/sitemap.xml", h.Sitemap)
@@ -311,12 +317,16 @@ func (h *Handlers) Sitemap(w http.ResponseWriter, r *http.Request) {
 		URLs    []urlEntry `xml:"url"`
 	}
 
+	site := strings.TrimRight(h.cfg.SiteURL, "/")
 	lastmod := h.now().In(h.kigali).Format("2006-01-02")
+	urls := make([]urlEntry, 0, 1+len(landingPages))
+	urls = append(urls, urlEntry{Loc: site + "/", LastMod: lastmod})
+	for _, landing := range landingPages {
+		urls = append(urls, urlEntry{Loc: site + "/" + landing.slug, LastMod: lastmod})
+	}
 	set := urlSet{
 		Xmlns: "http://www.sitemaps.org/schemas/sitemap/0.9",
-		URLs: []urlEntry{
-			{Loc: h.cfg.SiteURL + "/", LastMod: lastmod},
-		},
+		URLs:  urls,
 	}
 
 	w.Header().Set("Content-Type", "application/xml; charset=utf-8")
@@ -445,7 +455,18 @@ func (h *Handlers) serveSpecificFile(w http.ResponseWriter, r *http.Request, nam
 }
 
 func (h *Handlers) pageData(r *http.Request, currentPage, title, description string) web.PageData {
-	path := "/"
+	return h.pageDataFor(r, currentPage, "/", title, description)
+}
+
+// pageDataFor builds the shared template data with an explicit canonical path
+// so secondary pages are indexed under their own URL rather than the homepage.
+func (h *Handlers) pageDataFor(r *http.Request, currentPage, canonicalPath, title, description string) web.PageData {
+	site := strings.TrimRight(h.cfg.SiteURL, "/")
+	if canonicalPath == "" || canonicalPath == "/" {
+		canonicalPath = "/"
+	} else {
+		canonicalPath = "/" + strings.TrimLeft(canonicalPath, "/")
+	}
 
 	whatsAppMessage := url.QueryEscape("Hello Kigali Safari Taxi 24/7, I would like to request a transfer.")
 	phone := strings.TrimSpace(h.cfg.PhoneE164)
@@ -453,8 +474,8 @@ func (h *Handlers) pageData(r *http.Request, currentPage, title, description str
 	return web.PageData{
 		Title:        title,
 		Description:  description,
-		CanonicalURL: h.cfg.SiteURL + path,
-		OGImageURL:   h.cfg.SiteURL + "/static/img/og-cover.jpg",
+		CanonicalURL: site + canonicalPath,
+		OGImageURL:   site + "/static/img/og-cover.jpg",
 		CurrentPage:  currentPage,
 		CSPNonce:     middleware.NonceFromContext(r.Context()),
 		Year:         h.now().In(h.kigali).Year(),
@@ -570,25 +591,29 @@ func sameOrigin(r *http.Request) bool {
 	return strings.EqualFold(parsed.Host, r.Host)
 }
 
-func (h *Handlers) homeSchema() (template.JS, error) {
-	site := strings.TrimRight(h.cfg.SiteURL, "/")
-	serviceList := make([]map[string]any, 0, len(models.ServiceTypes))
-	for _, service := range models.ServiceTypes {
-		serviceList = append(serviceList, map[string]any{
-			"@type":       "Offer",
-			"itemOffered": map[string]any{"@type": "Service", "name": service},
-		})
-	}
-
-	faqItems := make([]map[string]any, 0, len(models.FAQs))
-	for _, faq := range models.FAQs {
-		faqItems = append(faqItems, map[string]any{
+func faqSchemaItems(faqs []models.FAQ) []map[string]any {
+	items := make([]map[string]any, 0, len(faqs))
+	for _, faq := range faqs {
+		items = append(items, map[string]any{
 			"@type": "Question",
 			"name":  faq.Question,
 			"acceptedAnswer": map[string]any{
 				"@type": "Answer",
 				"text":  faq.Answer,
 			},
+		})
+	}
+	return items
+}
+
+// businessSchema builds the LocalBusiness node shared by the homepage and the
+// service landing pages so every page identifies the same business entity.
+func (h *Handlers) businessSchema(site string) map[string]any {
+	serviceList := make([]map[string]any, 0, len(models.ServiceTypes))
+	for _, service := range models.ServiceTypes {
+		serviceList = append(serviceList, map[string]any{
+			"@type":       "Offer",
+			"itemOffered": map[string]any{"@type": "Service", "name": service},
 		})
 	}
 
@@ -636,9 +661,14 @@ func (h *Handlers) homeSchema() (template.JS, error) {
 	if len(h.cfg.SocialProfiles) > 0 {
 		business["sameAs"] = h.cfg.SocialProfiles
 	}
+	return business
+}
+
+func (h *Handlers) homeSchema() (template.JS, error) {
+	site := strings.TrimRight(h.cfg.SiteURL, "/")
 
 	graph := []any{
-		business,
+		h.businessSchema(site),
 		map[string]any{
 			"@type":      "WebSite",
 			"@id":        site + "/#website",
@@ -650,7 +680,7 @@ func (h *Handlers) homeSchema() (template.JS, error) {
 		map[string]any{
 			"@type":      "FAQPage",
 			"@id":        site + "/#faq",
-			"mainEntity": faqItems,
+			"mainEntity": faqSchemaItems(models.FAQs),
 		},
 	}
 
