@@ -41,6 +41,10 @@
   {{if .JSONLD}}
   <script type="application/ld+json" nonce="{{.CSPNonce}}">{{.JSONLD}}</script>
   {{end}}
+
+  <!-- Vercel Web Analytics (served by the Vercel platform when enabled in the dashboard) -->
+  <script nonce="{{.CSPNonce}}">window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body class="bg-ivory font-sans text-ink antialiased">
   <a href="#main" class="skip-link">Skip to main content</a>
