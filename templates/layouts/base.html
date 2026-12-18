@@ -59,6 +59,10 @@
   {{template "footer" .}}
 
   <div class="htmx-settling" hidden aria-hidden="true"></div>
+
+  <!-- Vercel Speed Insights (served by the Vercel platform) -->
+  <script nonce="{{.CSPNonce}}">window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };</script>
+  <script defer src="/_vercel/speed-insights/script.js"></script>
 </body>
 </html>
 {{end}}
