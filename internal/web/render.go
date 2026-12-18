@@ -56,7 +56,7 @@ type PageData struct {
 	BookingReference string
 	FAQs             []models.FAQ
 	Testimonials     []models.Testimonial
-	JSONLD           template.HTML
+	JSONLD           template.JS
 
 	ErrorCode    int
 	ErrorTitle   string
@@ -229,8 +229,12 @@ func (r *Renderer) RenderPartialStatus(w http.ResponseWriter, status int, name s
 }
 
 // JSONLD renders safe structured data into a script tag without HTML escaping
-// JSON syntax. Input is generated exclusively from server-owned values.
-func JSONLD(values any) (template.HTML, error) {
+// JSON syntax. The result is typed template.JS so html/template emits it
+// verbatim inside <script> rather than quoting it as a JS string, which would
+// turn the JSON-LD document into a top-level string. Input is generated
+// exclusively from server-owned values, and <, > and & are escaped to
+// prevent early script termination.
+func JSONLD(values any) (template.JS, error) {
 	encoded, err := json.MarshalIndent(values, "", "  ")
 	if err != nil {
 		return "", err
@@ -238,5 +242,5 @@ func JSONLD(values any) (template.HTML, error) {
 	encoded = bytes.ReplaceAll(encoded, []byte("<"), []byte("\\u003c"))
 	encoded = bytes.ReplaceAll(encoded, []byte(">"), []byte("\\u003e"))
 	encoded = bytes.ReplaceAll(encoded, []byte("&"), []byte("\\u0026"))
-	return template.HTML(encoded), nil
+	return template.JS(encoded), nil
 }

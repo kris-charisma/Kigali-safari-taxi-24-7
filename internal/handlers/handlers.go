@@ -570,7 +570,7 @@ func sameOrigin(r *http.Request) bool {
 	return strings.EqualFold(parsed.Host, r.Host)
 }
 
-func (h *Handlers) homeSchema() (template.HTML, error) {
+func (h *Handlers) homeSchema() (template.JS, error) {
 	site := strings.TrimRight(h.cfg.SiteURL, "/")
 	serviceList := make([]map[string]any, 0, len(models.ServiceTypes))
 	for _, service := range models.ServiceTypes {

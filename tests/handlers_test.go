@@ -230,6 +230,22 @@ func TestPublicPagesAndSEOEndpoints(t *testing.T) {
 		if strings.Contains(body, "5.0 out of 5") || strings.Contains(body, "reviews verified") {
 			t.Error("homepage appears to contain fabricated social proof")
 		}
+
+		// Structured data must be a JSON object, never a quoted JSON string.
+		ldBlock := regexp.MustCompile(`(?s)<script type="application/ld\+json"[^>]*>(.*?)</script>`).FindStringSubmatch(body)
+		if ldBlock == nil {
+			t.Fatal("homepage is missing the JSON-LD script block")
+		}
+		var ld map[string]any
+		if err := json.Unmarshal([]byte(ldBlock[1]), &ld); err != nil {
+			t.Fatalf("JSON-LD is not a valid top-level JSON object: %v", err)
+		}
+		if ld["@context"] != "https://schema.org" {
+			t.Errorf("unexpected JSON-LD @context: %v", ld["@context"])
+		}
+		if _, ok := ld["@graph"].([]any); !ok {
+			t.Errorf("JSON-LD @graph is missing or not an array")
+		}
 	})
 
 	t.Run("sitemap", func(t *testing.T) {
