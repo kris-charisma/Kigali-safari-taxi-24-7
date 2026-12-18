@@ -97,6 +97,7 @@ func (h *Handlers) Routes() http.Handler {
 	router.Post("/booking", h.BookingPost)
 	router.Get("/robots.txt", h.Robots)
 	router.Get("/sitemap.xml", h.Sitemap)
+	router.Get("/googlef87d3541b181f8df.html", h.GoogleSiteVerification)
 	router.Get("/healthz", h.Health)
 	router.Get("/readyz", h.Health)
 	router.Get("/favicon.ico", h.Favicon)
@@ -348,6 +349,12 @@ func (h *Handlers) NotFound(w http.ResponseWriter, r *http.Request) {
 
 func (h *Handlers) Favicon(w http.ResponseWriter, r *http.Request) {
 	h.serveSpecificFile(w, r, "favicon.ico", "image/x-icon")
+}
+
+// GoogleSiteVerification serves the Google Search Console ownership file from
+// the site root, where Google expects it.
+func (h *Handlers) GoogleSiteVerification(w http.ResponseWriter, r *http.Request) {
+	h.serveSpecificFile(w, r, "googlef87d3541b181f8df.html", "text/html; charset=utf-8")
 }
 
 func (h *Handlers) FaviconSVG(w http.ResponseWriter, r *http.Request) {
